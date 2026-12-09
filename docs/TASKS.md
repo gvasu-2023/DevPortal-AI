@@ -3,9 +3,9 @@
 **Status key:** NOT STARTED / IN PROGRESS / BLOCKED / DONE  
 **Rule:** one active task at a time. A task is DONE only after acceptance criteria and tests are confirmed.
 
-| ID | Task | Dependencies | Initial status |
+| ID | Task | Dependencies | Current status |
 |---|---|---|---|
-| T01 | Project foundation, repository bootstrap, specification and architecture freeze | None | IN PROGRESS |
+| T01 | Project foundation, repository bootstrap, specification and architecture freeze | None | DONE |
 | T02 | Development environment and FastAPI foundation | T01 | NOT STARTED |
 | T03 | Database schema and data models | T02 | NOT STARTED |
 | T04 | Service catalog API | T03 | NOT STARTED |
@@ -40,6 +40,8 @@
 - Unresolved guide approvals are explicitly listed.
 - Repository is initialised and the baseline is committed.
 - No software feature is falsely marked as implemented.
+
+**Closure record (2026-12-09):** Repository initialization, baseline commit, and push to GitHub verified. Project owner approved this closure update. Approved files: `docs/TASKS.md`, `docs/SESSION_LOG.md`, and `README.md`.
 
 ## T16 — Study protocol, task set, rubrics, and pilot
 **Dependencies:** T01; can proceed in parallel with T08 and early backend tasks.

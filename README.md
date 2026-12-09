@@ -13,7 +13,7 @@ DevPortal AI is a research prototype of a self-service Internal Developer Platfo
 Primary comparison: B versus C.
 
 ## Current status
-Research and planning have started. As of 9 December 2026, software implementation and repository bootstrap are not yet complete. See `docs/SESSION_LOG.md`. The documentation corpus (T08) and study protocol (T16) may be drafted in parallel with implementation; evaluation questions are prepared separately after the corpus is frozen.
+Research planning and repository bootstrap are complete. T01 is closed: the seven-file project foundation has been committed and pushed to GitHub. As of 9 December 2026, application software implementation has not started; T02 is the next implementation task. See `docs/SESSION_LOG.md`. The documentation corpus (T08) and study protocol (T16) may be drafted in parallel with implementation; evaluation questions are prepared separately after the corpus is frozen.
 
 ## Documentation
 - `AGENTS.md` — agent and contributor rules.
