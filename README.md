@@ -13,7 +13,7 @@ DevPortal AI is a research prototype of a self-service Internal Developer Platfo
 Primary comparison: B versus C.
 
 ## Current status
-Research planning and repository bootstrap are complete. T01 is closed: the seven-file project foundation has been committed and pushed to GitHub. As of 9 December 2026, application software implementation has not started; T02 is the next implementation task. See `docs/SESSION_LOG.md`. The documentation corpus (T08) and study protocol (T16) may be drafted in parallel with implementation; evaluation questions are prepared separately after the corpus is frozen.
+Research planning and repository bootstrap are complete. T01 is closed. T02 is also complete: the Python 3.12.7 backend environment, pinned dependencies, FastAPI application, health endpoint, smoke test, and backend setup documentation have been implemented and verified. The health endpoint returned HTTP 200, and the automated test suite reported 1 passed. A non-fatal Starlette/AnyIO deprecation warning remains documented in `docs/TASKS.md`. T03 (database schema and data models) is the next implementation task. The documentation corpus (T08) and study protocol (T16) may be drafted in parallel with implementation; evaluation questions are prepared separately after the corpus is frozen. See `docs/SESSION_LOG.md`.
 
 ## Documentation
 - `AGENTS.md` — agent and contributor rules.

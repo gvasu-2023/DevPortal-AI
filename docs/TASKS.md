@@ -6,7 +6,7 @@
 | ID | Task | Dependencies | Current status |
 |---|---|---|---|
 | T01 | Project foundation, repository bootstrap, specification and architecture freeze | None | DONE |
-| T02 | Development environment and FastAPI foundation | T01 | NOT STARTED |
+| T02 | Development environment and FastAPI foundation | T01 | DONE |
 | T03 | Database schema and data models | T02 | NOT STARTED |
 | T04 | Service catalog API | T03 | NOT STARTED |
 | T05 | Service catalog frontend | T04 | NOT STARTED |
@@ -58,7 +58,29 @@
 - Study design and recruitment are approved before participant recruitment or data collection.
 
 ## T02 — Development environment and backend foundation
-**Acceptance criteria:** clean virtual environment; pinned dependencies; FastAPI starts; health endpoint responds; setup steps documented; smoke test passes.
+**Status:** DONE (2026-12-09).
+
+**Approved implementation files:**
+- `backend/app/main.py`
+- `backend/tests/test_health.py`
+- `backend/requirements.txt`
+- `backend/README.md`
+
+**Acceptance evidence:**
+- Created and activated a project-specific virtual environment using standard Windows CPython 3.12.7.
+- Installed pinned dependencies: FastAPI 0.115.6, Uvicorn 0.34.0, HTTPX 0.28.1, and pytest 8.3.4.
+- `python -m pip check`: no broken requirements found.
+- FastAPI development server started successfully.
+- `GET /health` returned HTTP 200 with `{"status":"ok"}`.
+- Swagger UI at `/docs` was accessible.
+- `python -m pytest -v`: 1 passed.
+- `git diff --check`: clean before documentation closure.
+
+**Known warning:** pytest emitted a non-fatal Starlette `DeprecationWarning` concerning the AnyIO `BlockingPortal` alias. The test passed; the warning was not suppressed or represented as fixed.
+
+**Implementation boundary:** T02 establishes only the backend foundation and health endpoint. No database, service catalog, golden-path, scorecard, RAG, or LLM modules are claimed as implemented.
+
+**Git status:** Implementation and documentation closure commit pending.
 
 ## T03 — Database schema and data models
 **Acceptance criteria:** SQLAlchemy models and SQLite schema are created; initialisation is repeatable; model tests pass.

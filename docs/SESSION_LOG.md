@@ -21,6 +21,24 @@
 - Guide approvals remain unresolved; no guide approval is claimed.
 - Actual focused hours: Not recorded.
 - Next action: commit and push this documentation closure update, then begin T02.
+## 2026-12-09 — T02: Development environment and FastAPI foundation
+**Status:** IMPLEMENTATION AND ACCEPTANCE TESTS COMPLETED; documentation closure and Git commit pending.
+
+- Created the backend virtual environment at `backend/.venv` using standard Windows CPython 3.12.7.
+- Installed pinned dependencies: FastAPI 0.115.6, Uvicorn 0.34.0, HTTPX 0.28.1, and pytest 8.3.4.
+- Implemented `backend/app/main.py` with the FastAPI application and `GET /health`.
+- Added `backend/tests/test_health.py` and verified the health endpoint test.
+- Added `backend/requirements.txt` and completed `backend/README.md` setup instructions.
+- Verified `python -m pip check`: no broken requirements found.
+- Verified the running endpoint returned HTTP 200 and `{"status":"ok"}`.
+- Verified Swagger UI at `/docs` was accessible.
+- Final pytest output: 1 passed, 1 non-fatal Starlette/AnyIO deprecation warning.
+- Verified the implementation Git scope was limited to the untracked `backend/` directory before documentation updates.
+- Files changed for implementation: `backend/app/main.py`, `backend/tests/test_health.py`, `backend/requirements.txt`, and `backend/README.md`.
+- Documentation closure files approved: `docs/TASKS.md`, `docs/SESSION_LOG.md`, and root `README.md`.
+- Actual focused hours: Not recorded.
+- Git commit and push: Pending.
+
 ## Daily entry template
 ### YYYY-MM-DD — Txx: Task title
 - Planned:
