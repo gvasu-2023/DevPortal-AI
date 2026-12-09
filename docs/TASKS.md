@@ -7,7 +7,7 @@
 |---|---|---|---|
 | T01 | Project foundation, repository bootstrap, specification and architecture freeze | None | DONE |
 | T02 | Development environment and FastAPI foundation | T01 | DONE |
-| T03 | Database schema and data models | T02 | NOT STARTED |
+| T03 | Database schema and data models | T02 | DONE |
 | T04 | Service catalog API | T03 | NOT STARTED |
 | T05 | Service catalog frontend | T04 | NOT STARTED |
 | T06 | Golden-path generator | T03 | NOT STARTED |
@@ -83,7 +83,22 @@
 **Git status:** Implementation and documentation closure commit pending.
 
 ## T03 — Database schema and data models
-**Acceptance criteria:** SQLAlchemy models and SQLite schema are created; initialisation is repeatable; model tests pass.
+**Status:** DONE (2026-12-09).
+
+**Approved implementation files:**
+- `backend/requirements.txt`
+- `backend/app/database.py`
+- `backend/app/models.py`
+- `backend/tests/test_database.py`
+- `backend/tests/test_models.py`
+
+**Acceptance evidence:**
+- SQLAlchemy 2.0.36 installed.
+- `python -m pip check` — no broken requirements.
+- SQLite initialization and repeatability tests passed.
+- Model structure, uniqueness, condition constraint, and relationship tests passed.
+- Existing health endpoint test passed.
+- `python -m pytest -v` — 9 passed, 1 non-fatal deprecation warning.
 
 ## T04 — Service catalog API
 **Acceptance criteria:** list and retrieve sample services; create/update if included in the approved scope; input validation and API tests pass.

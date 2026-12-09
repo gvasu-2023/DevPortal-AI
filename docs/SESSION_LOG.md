@@ -39,6 +39,15 @@
 - Actual focused hours: Not recorded.
 - Git commit and push: Pending.
 
+## 2026-12-09 — T03: Database schema and data models
+
+- Added SQLAlchemy 2.0.36 as a pinned dependency.
+- Implemented SQLite engine, session factory, database dependency, and repeatable table initialization.
+- Added Service, ExperimentSession, and TaskEvent models.
+- Added database initialization and model tests.
+- `python -m pip check` — no broken requirements.
+- `python -m pytest -v` — 9 passed, 1 non-fatal deprecation warning.
+- No elapsed duration recorded because it was not independently measured.
 ## Daily entry template
 ### YYYY-MM-DD — Txx: Task title
 - Planned:
