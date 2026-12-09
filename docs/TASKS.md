@@ -1,0 +1,111 @@
+# DevPortal AI — Task Register
+
+**Status key:** NOT STARTED / IN PROGRESS / BLOCKED / DONE  
+**Rule:** one active task at a time. A task is DONE only after acceptance criteria and tests are confirmed.
+
+| ID | Task | Dependencies | Initial status |
+|---|---|---|---|
+| T01 | Project foundation, repository bootstrap, specification and architecture freeze | None | IN PROGRESS |
+| T02 | Development environment and FastAPI foundation | T01 | NOT STARTED |
+| T03 | Database schema and data models | T02 | NOT STARTED |
+| T04 | Service catalog API | T03 | NOT STARTED |
+| T05 | Service catalog frontend | T04 | NOT STARTED |
+| T06 | Golden-path generator | T03 | NOT STARTED |
+| T07 | Engineering scorecard engine | T06 | NOT STARTED |
+| T08 | Documentation corpus preparation | T01 | NOT STARTED |
+| T09 | RAG ingestion and retrieval | T08, T02 | NOT STARTED |
+| T10 | LLM integration and grounded answer generation | T09 | NOT STARTED |
+| T11 | Refusal, citation validation and prompt-injection tests | T10 | NOT STARTED |
+| T12 | Experiment mode and event logging | T03, T05, T07, T10 (assistant stub/interface contract) | NOT STARTED |
+| T13 | RAG evaluation harness | T09, T11 | NOT STARTED |
+| T14 | Study analytics and manuscript results pipeline | T12, T13 | NOT STARTED |
+| T15 | End-to-end integration, reproducibility and final demo | T05, T07, T11, T12, T13, T14, T16 | NOT STARTED |
+
+## T01 — Project foundation and architecture freeze
+**Objective:** Establish the Git repository and authoritative project documentation before implementation.
+
+**Planned files:**
+- `AGENTS.md`
+- `README.md`
+- `.gitignore`
+- `docs/SPEC.md`
+- `docs/TASKS.md`
+- `docs/DECISIONS.md`
+- `docs/SESSION_LOG.md`
+
+**Acceptance criteria:**
+- Project title, aim, research question, objectives, scope and novelty boundary are documented.
+- Three experimental conditions are defined.
+- MVP boundaries and technical baseline are documented.
+- Unresolved guide approvals are explicitly listed.
+- Repository is initialised and the baseline is committed.
+- No software feature is falsely marked as implemented.
+
+## T16 — Study protocol, task set, rubrics, and pilot
+**Dependencies:** T01; can proceed in parallel with T08 and early backend tasks.
+**Objective:** Prepare the human-study protocol independently of software implementation.
+
+**Acceptance criteria:**
+- Three distinct but equivalent task scenarios are drafted for the three experimental conditions.
+- Configuration-correctness scoring rubric is operationally defined before the study.
+- Task timing, error definitions, completion criteria, SUS administration, and exclusion rules are specified.
+- Participant information, consent process, pseudonymisation, data minimisation, retention, and access controls are documented.
+- Pilot procedure is documented; pilot activity occurs only after guide/institutional approval.
+- Task authorship and evaluation-question authorship are recorded separately.
+- Evaluation questions are authored in a separate pass after the corpus is frozen to reduce circularity and bias.
+- Study design and recruitment are approved before participant recruitment or data collection.
+
+## T02 — Development environment and backend foundation
+**Acceptance criteria:** clean virtual environment; pinned dependencies; FastAPI starts; health endpoint responds; setup steps documented; smoke test passes.
+
+## T03 — Database schema and data models
+**Acceptance criteria:** SQLAlchemy models and SQLite schema are created; initialisation is repeatable; model tests pass.
+
+## T04 — Service catalog API
+**Acceptance criteria:** list and retrieve sample services; create/update if included in the approved scope; input validation and API tests pass.
+
+## T05 — Service catalog frontend
+**Acceptance criteria:** service list and details render; API integration works; loading and error states are handled.
+
+## T06 — Golden-path generator
+**Acceptance criteria:** one complete template generates a valid project; required files exist; generated project passes validation.
+
+## T07 — Engineering scorecard engine
+**Acceptance criteria:** 4–6 deterministic checks return pass/fail and explanations; tests cover positive and negative cases.
+
+## T08 — Documentation corpus preparation
+**Acceptance criteria:** 20–50 curated Markdown documents have provenance, stable IDs, and a documented corpus manifest.
+
+## T09 — RAG ingestion and retrieval
+**Acceptance criteria:** ingestion is repeatable; chunks preserve source metadata; retrieval returns ranked chunks; retrieval evaluation can run.
+
+## T10 — LLM integration and grounded answer generation
+**Acceptance criteria:** answer generation is based on retrieved evidence; source citations are returned; model and prompt configuration are documented.
+
+## T11 — Refusal, citation validation and prompt-injection tests
+**Acceptance criteria:** insufficient evidence is handled explicitly; citation references are validated; defined injection cases are tested and logged.
+
+## T12 — Experiment mode and event logging
+**Acceptance criteria:** conditions A/B/C can be selected; task time and predefined errors are recorded; CSV export works; participant identifiers are pseudonymous.
+
+## T13 — RAG evaluation harness
+**Acceptance criteria:** labelled question set supports retrieval metrics and answer/refusal/citation evaluation; results are exportable.
+
+## T14 — Study analytics and manuscript results pipeline
+**Acceptance criteria:** anonymised study records can be summarised; metric calculations are reproducible; tables/figures are generated from actual data only.
+
+## T15 — End-to-end integration and final demo
+**Acceptance criteria:** documented clean setup; full demonstration; tests pass; known limitations are recorded; reproducibility package is ready.
+
+## Scheduling notes
+- T08 corpus drafting can begin in parallel with T02–T07; it does not depend on RAG code.
+- T16 protocol drafting can proceed in parallel with T08 and implementation. Participant recruitment/data collection remains approval-gated.
+- T13 evaluation questions must be authored in a separate pass after the T08 corpus is frozen. Record authorship and dates for both.
+- T12 requires only the T10 assistant interface/stub; T11 refusal/security hardening must not block experiment-mode implementation.
+- Benchmark local Ollama performance by 16 December 2026 (Day 8). If local inference is too slow or memory-heavy, assess a free-tier API fallback and record availability, privacy, and rate-limit constraints before deciding.
+
+## Per-task file approval
+At the start of each task, propose the exact files to create/change. The project owner approves the list before implementation. Add the approved list to the task record.
+
+## Current execution rule
+Do not start T02 until T01 is accepted. Do not start participant recruitment or data collection until the study protocol and institutional/guide approvals are confirmed.
