@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevPortal AI — Service Catalog</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">DP</span>
+        <div>
+          <h1 class="brand-title">DevPortal AI</h1>
+          <p class="brand-subtitle">Service Catalog</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="api-status" class="status-pill status-pill--loading" role="status" aria-live="polite">
+          Checking API…
+        </span>
+        <button id="btn-new-service" type="button" class="btn btn--primary">
+          + Register Service
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="feedback-banner" class="banner hidden" role="alert" aria-live="polite">
+      <span id="feedback-message" class="banner-message"></span>
+      <div class="banner-actions">
+        <button id="btn-retry" type="button" class="btn btn--secondary btn--sm hidden">Retry</button>
+        <button id="btn-dismiss-banner" type="button" class="btn-icon" aria-label="Dismiss notification">&times;</button>
+      </div>
+    </section>
+
+    <div class="catalog-layout">
+      <section class="panel list-panel" aria-labelledby="catalog-heading">
+        <div class="panel-header">
+          <div>
+            <h2 id="catalog-heading" class="panel-title">Registered Services</h2>
+            <p id="service-count" class="panel-meta">0 services</p>
+          </div>
+          <button id="btn-refresh" type="button" class="btn btn--secondary btn--sm">
+            Refresh
+          </button>
+        </div>
+
+        <div class="search-row">
+          <label for="search-input" class="sr-only">Filter services</label>
+          <input
+            id="search-input"
+            type="search"
+            class="search-input"
+            placeholder="Filter by name, owner, stack, or status…"
+            autocomplete="off"
+          >
+        </div>
+
+        <div id="list-loading" class="state-box hidden" role="status" aria-live="polite">
+          <span class="spinner" aria-hidden="true"></span>
+          <span>Loading services…</span>
+        </div>
+
+        <div id="list-error" class="state-box state-box--error hidden" role="alert">
+          <p id="list-error-text" class="state-title">Unable to load services.</p>
+          <button id="btn-list-retry" type="button" class="btn btn--secondary btn--sm">Retry</button>
+        </div>
+
+        <div id="list-empty" class="state-box hidden">
+          <p class="state-title">No services registered yet</p>
+          <p class="state-desc">Register your first service to populate the catalog.</p>
+          <button id="btn-empty-create" type="button" class="btn btn--primary btn--sm">
+            + Register Service
+          </button>
+        </div>
+
+        <div id="list-no-match" class="state-box hidden">
+          <p class="state-title">No matching services</p>
+          <p class="state-desc">Try a different search term or clear the filter.</p>
+          <button id="btn-clear-search" type="button" class="btn btn--secondary btn--sm">
+            Clear filter
+          </button>
+        </div>
+
+        <ul id="service-list" class="service-list" aria-label="Service catalog list"></ul>
+      </section>
+
+      <section class="panel detail-panel" aria-labelledby="detail-heading">
+        <div id="detail-placeholder" class="state-box detail-empty">
+          <p id="detail-heading" class="state-title">Select a service</p>
+          <p class="state-desc">Choose a service from the list to inspect its metadata, links, and status.</p>
+        </div>
+
+        <div id="detail-loading" class="state-box hidden" role="status" aria-live="polite">
+          <span class="spinner" aria-hidden="true"></span>
+          <span>Loading service details…</span>
+        </div>
+
+        <div id="detail-error" class="state-box state-box--error hidden" role="alert">
+          <p id="detail-error-text" class="state-title">Unable to load service details.</p>
+          <button id="btn-detail-retry" type="button" class="btn btn--secondary btn--sm">Retry</button>
+        </div>
+
+        <article id="detail-content" class="detail-content hidden">
+          <div class="detail-header">
+            <div>
+              <p class="detail-eyebrow">Service #<span id="detail-id"></span></p>
+              <h2 id="detail-name" class="detail-title"></h2>
+            </div>
+            <div class="detail-header-actions">
+              <span id="detail-status" class="badge"></span>
+              <button id="btn-edit-service" type="button" class="btn btn--secondary btn--sm">
+                Edit Service
+              </button>
+            </div>
+          </div>
+
+          <dl class="detail-grid">
+            <div class="detail-field">
+              <dt>Owner</dt>
+              <dd id="detail-owner"></dd>
+            </div>
+            <div class="detail-field">
+              <dt>Technology Stack</dt>
+              <dd id="detail-stack"></dd>
+            </div>
+            <div class="detail-field detail-field--full">
+              <dt>Repository URL</dt>
+              <dd id="detail-repo"></dd>
+            </div>
+            <div class="detail-field detail-field--full">
+              <dt>Documentation URL</dt>
+              <dd id="detail-docs"></dd>
+            </div>
+            <div class="detail-field">
+              <dt>Created At</dt>
+              <dd id="detail-created"></dd>
+            </div>
+          </dl>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title">Register Service</h2>
+        <button id="btn-close-modal" type="button" class="btn-icon" aria-label="Close form">&times;</button>
+      </div>
+
+      <form id="service-form" class="service-form" novalidate>
+        <div id="form-error" class="form-alert hidden" role="alert"></div>
+
+        <div class="form-group">
+          <label for="field-name">Service Name <span class="required">*</span></label>
+          <input id="field-name" name="name" type="text" maxlength="150" required placeholder="e.g., Payment Service">
+          <p id="error-name" class="field-error hidden"></p>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="field-owner">Owner <span class="required">*</span></label>
+            <input id="field-owner" name="owner" type="text" maxlength="120" required placeholder="e.g., Platform Team">
+            <p id="error-owner" class="field-error hidden"></p>
+          </div>
+          <div class="form-group">
+            <label for="field-status">Status <span class="required">*</span></label>
+            <input id="field-status" name="status" type="text" maxlength="30" required value="active" placeholder="active">
+            <p id="error-status" class="field-error hidden"></p>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="field-stack">Technology Stack <span class="required">*</span></label>
+          <input id="field-stack" name="technology_stack" type="text" maxlength="200" required placeholder="e.g., Python, FastAPI, SQLite">
+          <p id="error-technology_stack" class="field-error hidden"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="field-repo">Repository URL <span class="optional">(optional)</span></label>
+          <input id="field-repo" name="repository_url" type="text" maxlength="500" placeholder="https://github.com/org/service or local placeholder">
+          <p id="error-repository_url" class="field-error hidden"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="field-docs">Documentation URL <span class="optional">(optional)</span></label>
+          <input id="field-docs" name="documentation_url" type="text" maxlength="500" placeholder="https://docs.example.com/service or docs/service.md">
+          <p id="error-documentation_url" class="field-error hidden"></p>
+        </div>
+
+        <div class="modal-footer">
+          <button id="btn-cancel-modal" type="button" class="btn btn--secondary">Cancel</button>
+          <button id="btn-submit-form" type="submit" class="btn btn--primary">Register Service</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

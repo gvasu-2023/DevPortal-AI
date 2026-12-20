@@ -63,6 +63,22 @@
 - Documentation updated: `docs/TASKS.md` and `docs/SESSION_LOG.md`.
 - Actual focused hours: Not recorded.
 - Git commit and push: Pending.
+
+## 2026-12-20 — T05: Service catalog frontend
+**Status:** DONE (documentation closure complete; Git commit and push pending).
+
+- Implemented the plain HTML, CSS, and vanilla JavaScript Service Catalog frontend (`frontend/index.html`, `frontend/styles.css`, and `frontend/app.js`) with no React, npm, or additional dependencies.
+- Updated `backend/app/main.py` to mount `frontend/` at `/static` and serve `frontend/index.html` at `GET /` for same-origin API requests.
+- Added `backend/tests/test_frontend.py` verifying HTML delivery, static CSS/JS serving, and absence of `innerHTML` usage in `frontend/app.js`.
+- Implemented service listing and detail views, client-side search/filter, loading/empty/no-match/error/retry states, create/edit forms (`POST /services` and `PUT /services/{service_id}`), HTTP `404`/`409`/`422` handling, safe DOM rendering without `innerHTML`, and safe URL rendering (`http`/`https` links only; local placeholders as plain text).
+- Manual browser verification confirmed by project owner: dashboard and API status, service registration, service details, editing and updating, search/filter, duplicate-name validation, required-field validation, and refresh persistence.
+- Test command (run in `backend/`): `.\.venv\Scripts\python.exe -m pytest -v`
+- Actual test result: `23 passed, 1 warning in 4.00s` (non-fatal Starlette `DeprecationWarning`: `The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.`).
+- `git diff --check`: clean (no output, exit code `0`).
+- Files in T05 scope: `frontend/index.html`, `frontend/styles.css`, `frontend/app.js`, `backend/tests/test_frontend.py`, and `backend/app/main.py`.
+- Documentation updated: `docs/TASKS.md` and `docs/SESSION_LOG.md`.
+- Actual focused hours: Not recorded.
+- Git commit and push: Pending.
 ## Daily entry template
 ### YYYY-MM-DD — Txx: Task title
 - Planned:

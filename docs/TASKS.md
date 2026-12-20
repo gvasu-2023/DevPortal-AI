@@ -9,7 +9,7 @@
 | T02 | Development environment and FastAPI foundation | T01 | DONE |
 | T03 | Database schema and data models | T02 | DONE |
 | T04 | Service catalog API | T03 | DONE |
-| T05 | Service catalog frontend | T04 | NOT STARTED |
+| T05 | Service catalog frontend | T04 | DONE |
 | T06 | Golden-path generator | T03 | NOT STARTED |
 | T07 | Engineering scorecard engine | T06 | NOT STARTED |
 | T08 | Documentation corpus preparation | T01 | NOT STARTED |
@@ -121,7 +121,25 @@
 **Git status:** Implementation and documentation closure commit pending.
 
 ## T05 — Service catalog frontend
-**Acceptance criteria:** service list and details render; API integration works; loading and error states are handled.
+**Status:** DONE (2026-12-20).
+
+**Approved implementation files:**
+- `frontend/index.html`
+- `frontend/styles.css`
+- `frontend/app.js`
+- `backend/tests/test_frontend.py`
+- `backend/app/main.py`
+
+**Acceptance evidence:**
+- Implemented plain HTML, CSS, and vanilla JavaScript Service Catalog frontend (no React, npm, or additional dependencies).
+- Served frontend through FastAPI: `GET /` serves `frontend/index.html`, `/static` mounts `frontend/` assets, and the UI uses same-origin API requests.
+- Implemented service listing and detail views, client-side search/filter, loading/empty/no-match/error/retry states, and create/edit forms using existing `POST /services` and `PUT /services/{service_id}` endpoints.
+- Handled HTTP `404`, `409`, and `422` responses, rendered dynamic values safely without `innerHTML`, and restricted clickable links to `http`/`https` URLs (local placeholders rendered as plain text).
+- Manual browser verification confirmed by project owner: dashboard and API status, service registration, service details, editing and updating, search/filter, duplicate-name validation, required-field validation, and refresh/data persistence.
+- `.\.venv\Scripts\python.exe -m pytest -v`: 23 passed, 1 non-fatal Starlette `DeprecationWarning` (`anyio.abc.BlockingPortal`).
+- `git diff --check`: clean (no whitespace errors).
+
+**Git status:** Implementation and documentation closure commit pending.
 
 ## T06 — Golden-path generator
 **Acceptance criteria:** one complete template generates a valid project; required files exist; generated project passes validation.
