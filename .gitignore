@@ -15,6 +15,7 @@ venv/
 htmlcov/
 
 # Data and model artifacts
+backend/generated_projects/
 data/private/
 data/participants/
 *.sqlite

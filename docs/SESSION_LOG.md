@@ -79,6 +79,31 @@
 - Documentation updated: `docs/TASKS.md` and `docs/SESSION_LOG.md`.
 - Actual focused hours: Not recorded.
 - Git commit and push: Pending.
+
+## 2026-12-20 — T06: Golden-path generator
+**Status:** DONE (documentation closure performed separately; Git commit and push pending).
+
+- Objective: Implement a deterministic, validated Golden-Path Generator (`fastapi-service`) and template API with zero new dependencies and no Docker execution requirement.
+- Implementation summary:
+  - Added `backend/app/generator.py` using Python 3.12 standard library (`string.Template`, `pathlib`, `re`, `ast`, `shutil`) with deterministic `newline="\n"` file generation for 8 files (`README.md`, `requirements.txt`, `Dockerfile`, `.gitignore`, `.github/workflows/ci.yml`, `app/__init__.py`, `app/main.py`, `tests/test_health.py`).
+  - Implemented `validate_generated_project` returning structured checks for required files, Python syntax via `ast.parse`, README headings, Dockerfile directives, CI markers, and pinned requirements.
+  - Added `backend/app/routers/templates.py` exposing `GET /templates` and `POST /templates/generate` (`200`, `201`, `404`, `409`, `422`) with injectable `get_output_base_dir` dependency and no database mutations.
+  - Updated `backend/app/main.py` to register `templates_router` and updated `.gitignore` to ignore `backend/generated_projects/`.
+  - Added `backend/tests/test_generator.py` (27 unit tests) and `backend/tests/test_templates_api.py` (8 API tests) using `tmp_path` isolation.
+- Exact six implementation files changed: `backend/app/generator.py`, `backend/app/routers/templates.py`, `backend/app/main.py`, `backend/tests/test_generator.py`, `backend/tests/test_templates_api.py`, and `.gitignore`.
+- API endpoints implemented: `GET /templates`, `POST /templates/generate`.
+- Test command (run in `backend/`): `.\.venv\Scripts\python.exe -m pytest -v`
+- Actual test result: `58 passed, 1 warning in 6.27s` (23 existing tests + 35 new T06 tests; non-fatal Starlette `DeprecationWarning` on `anyio.abc.BlockingPortal`).
+- Independent generated-project verification (`payments-api` generated in isolated temp directory outside the repository):
+  - All 8 expected files created; built-in validation returned `valid=True`.
+  - Direct FastAPI import and `/health` check returned `200 {'status': 'ok', 'service': 'payments-api'}`.
+  - Generated project `python -m pytest -v` returned `1 passed, 1 warning in 1.21s`.
+  - Temporary directory removed afterward; `backend/generated_projects/` confirmed absent.
+- Security review findings: Path containment (`relative_to` + `relative.parts`), symlink rejection, exclusive directory creation (`mkdir(parents=False, exist_ok=False)`), scoped cleanup on failure, Windows reserved device name blocking, single-line sanitization of `owner`/`description` outside `.py` code, and accurate exception-to-HTTP mapping were confirmed solid. Minor theoretical TOCTOU note on `is_symlink()` vs `mkdir` in multi-user environments (low risk for local prototype).
+- Remaining limitations: `PyYAML` is not installed in `.venv` (so `.github/workflows/ci.yml` was checked structurally rather than via `yaml.safe_load`); `Dockerfile` was not built or executed; non-fatal Starlette `DeprecationWarning` remains.
+- Documentation closure files updated separately: `docs/TASKS.md` and `docs/SESSION_LOG.md`.
+- Actual focused hours: Not recorded.
+- Git commit and push: Pending.
 ## Daily entry template
 ### YYYY-MM-DD — Txx: Task title
 - Planned:

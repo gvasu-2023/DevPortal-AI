@@ -10,7 +10,7 @@
 | T03 | Database schema and data models | T02 | DONE |
 | T04 | Service catalog API | T03 | DONE |
 | T05 | Service catalog frontend | T04 | DONE |
-| T06 | Golden-path generator | T03 | NOT STARTED |
+| T06 | Golden-path generator | T03 | DONE |
 | T07 | Engineering scorecard engine | T06 | NOT STARTED |
 | T08 | Documentation corpus preparation | T01 | NOT STARTED |
 | T09 | RAG ingestion and retrieval | T08, T02 | NOT STARTED |
@@ -142,7 +142,28 @@
 **Git status:** Implementation and documentation closure commit pending.
 
 ## T06 — Golden-path generator
-**Acceptance criteria:** one complete template generates a valid project; required files exist; generated project passes validation.
+**Status:** DONE (2026-12-20).
+
+**Approved implementation files:**
+- `backend/app/generator.py`
+- `backend/app/routers/templates.py`
+- `backend/app/main.py`
+- `backend/tests/test_generator.py`
+- `backend/tests/test_templates_api.py`
+- `.gitignore`
+
+**Acceptance evidence:**
+- Implemented deterministic `fastapi-service` golden-path generator using Python 3.12 standard library only (no new dependencies; no Docker execution required).
+- Generated project contains all 8 required files: `README.md`, `requirements.txt`, `Dockerfile`, `.gitignore`, `.github/workflows/ci.yml`, `app/__init__.py`, `app/main.py`, and `tests/test_health.py`.
+- Post-generation validation (`validate_generated_project`) checks required files, `ast.parse` Python syntax, README sections, Dockerfile directives, CI workflow markers, and pinned requirements.
+- Security safeguards reject invalid slugs, path traversal attempts, Windows reserved device names, unsupported Python versions, unknown templates, symlink paths, and existing target directories (exclusive `mkdir(parents=False, exist_ok=False)`).
+- Implemented `GET /templates` and `POST /templates/generate` (`200`, `201`, `404`, `409`, `422`) with injectable output base directory and no database writes.
+- Added 35 new T06 tests (27 unit tests in `test_generator.py`, 8 API tests in `test_templates_api.py`) with `tmp_path` isolation.
+- Complete backend suite (`.\.venv\Scripts\python.exe -m pytest -v`): 58 passed, 1 non-fatal Starlette `DeprecationWarning` (`anyio.abc.BlockingPortal`).
+- Independent generated-project verification (`payments-api` in isolated temp dir): `GET /health` returned HTTP `200` (`{'status': 'ok', 'service': 'payments-api'}`) and generated project `python -m pytest -v` reported `1 passed, 1 warning in 1.21s`.
+- Known limitations: `PyYAML` is not installed in `.venv` (CI workflow YAML verified structurally); `Dockerfile` was not built or run; minor theoretical TOCTOU note on symlink checks in multi-user filesystems.
+
+**Git status:** Implementation and documentation closure commit pending.
 
 ## T07 — Engineering scorecard engine
 **Acceptance criteria:** 4–6 deterministic checks return pass/fail and explanations; tests cover positive and negative cases.

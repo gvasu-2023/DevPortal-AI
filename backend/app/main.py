@@ -8,6 +8,7 @@ from fastapi.staticfiles import StaticFiles
 
 from app.database import init_db
 from app.routers.services import router as services_router
+from app.routers.templates import router as templates_router
 
 
 FRONTEND_DIR = Path(__file__).resolve().parents[2] / "frontend"
@@ -34,6 +35,7 @@ app.mount(
 )
 
 app.include_router(services_router)
+app.include_router(templates_router)
 
 
 @app.get("/", include_in_schema=False)
