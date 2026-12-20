@@ -48,6 +48,21 @@
 - `python -m pip check` — no broken requirements.
 - `python -m pytest -v` — 9 passed, 1 non-fatal deprecation warning.
 - No elapsed duration recorded because it was not independently measured.
+
+## 2026-12-20 — T04: Service catalog API
+**Status:** DONE (documentation closure complete; Git commit and push pending).
+
+- Implemented the `backend/app/routers/` package (`__init__.py` and `services.py`) with `GET /services`, `GET /services/{service_id}`, `POST /services`, and `PUT /services/{service_id}` using the existing SQLAlchemy `Service` model and `get_db` dependency.
+- Updated `backend/app/main.py` to initialize the database during application lifespan startup and register `services_router`.
+- Added `backend/app/schemas.py` with `ServiceCreate`, `ServiceUpdate`, and `ServiceRead` schemas, including trimming of required fields and optional URL validation (`http`/`https` with host or local placeholders; other schemes rejected).
+- Added `backend/tests/test_services_api.py` covering list, retrieve, create, update, 404, 409, and 422 cases against an isolated in-memory SQLite database (`StaticPool`).
+- Confirmed the accidental duplicate untracked `backend/routers/` directory is absent.
+- Test command (run in `backend/`): `.\.venv\Scripts\python.exe -m pytest -v`
+- Actual test result: `20 passed, 1 warning in 3.51s` (non-fatal Starlette `DeprecationWarning`: `The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.`).
+- Files in T04 scope: `backend/app/main.py`, `backend/app/schemas.py`, `backend/app/routers/__init__.py`, `backend/app/routers/services.py`, and `backend/tests/test_services_api.py`.
+- Documentation updated: `docs/TASKS.md` and `docs/SESSION_LOG.md`.
+- Actual focused hours: Not recorded.
+- Git commit and push: Pending.
 ## Daily entry template
 ### YYYY-MM-DD — Txx: Task title
 - Planned:

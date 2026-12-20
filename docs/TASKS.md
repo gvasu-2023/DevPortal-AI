@@ -8,7 +8,7 @@
 | T01 | Project foundation, repository bootstrap, specification and architecture freeze | None | DONE |
 | T02 | Development environment and FastAPI foundation | T01 | DONE |
 | T03 | Database schema and data models | T02 | DONE |
-| T04 | Service catalog API | T03 | NOT STARTED |
+| T04 | Service catalog API | T03 | DONE |
 | T05 | Service catalog frontend | T04 | NOT STARTED |
 | T06 | Golden-path generator | T03 | NOT STARTED |
 | T07 | Engineering scorecard engine | T06 | NOT STARTED |
@@ -101,7 +101,24 @@
 - `python -m pytest -v` — 9 passed, 1 non-fatal deprecation warning.
 
 ## T04 — Service catalog API
-**Acceptance criteria:** list and retrieve sample services; create/update if included in the approved scope; input validation and API tests pass.
+**Status:** DONE (2026-12-20).
+
+**Approved implementation files:**
+- `backend/app/main.py`
+- `backend/app/schemas.py`
+- `backend/app/routers/__init__.py`
+- `backend/app/routers/services.py`
+- `backend/tests/test_services_api.py`
+
+**Acceptance evidence:**
+- Implemented `GET /services`, `GET /services/{service_id}`, `POST /services`, and `PUT /services/{service_id}` in `backend/app/routers/services.py` using the existing SQLAlchemy `Service` model and `get_db` dependency.
+- Added Pydantic request/response schemas (`ServiceCreate`, `ServiceUpdate`, `ServiceRead`) with whitespace trimming on required fields and URL scheme validation allowing `http`/`https` URLs with a host or local placeholders.
+- Handled missing services (`404`), duplicate service names (`409`, including `IntegrityError` rollback), and invalid requests (`422`).
+- Added API tests using an isolated in-memory SQLite database (`StaticPool`) via `get_db` dependency override.
+- Removed the accidental duplicate untracked `backend/routers/` directory (confirmed absent).
+- `.\.venv\Scripts\python.exe -m pytest -v`: 20 passed, 1 non-fatal Starlette `DeprecationWarning` (`anyio.abc.BlockingPortal`).
+
+**Git status:** Implementation and documentation closure commit pending.
 
 ## T05 — Service catalog frontend
 **Acceptance criteria:** service list and details render; API integration works; loading and error states are handled.
