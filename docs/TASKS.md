@@ -11,7 +11,7 @@
 | T04 | Service catalog API | T03 | DONE |
 | T05 | Service catalog frontend | T04 | DONE |
 | T06 | Golden-path generator | T03 | DONE |
-| T07 | Engineering scorecard engine | T06 | NOT STARTED |
+| T07 | Engineering scorecard engine | T06 | DONE |
 | T08 | Documentation corpus preparation | T01 | NOT STARTED |
 | T09 | RAG ingestion and retrieval | T08, T02 | NOT STARTED |
 | T10 | LLM integration and grounded answer generation | T09 | NOT STARTED |
@@ -166,7 +166,44 @@
 **Git status:** Implementation and documentation closure commit pending.
 
 ## T07 — Engineering scorecard engine
-**Acceptance criteria:** 4–6 deterministic checks return pass/fail and explanations; tests cover positive and negative cases.
+
+**Status:** DONE (2026-12-21).
+
+**Approved implementation files:**
+- `backend/app/scorecard.py`
+- `backend/app/routers/scorecards.py`
+- `backend/app/main.py`
+- `backend/tests/test_scorecard.py`
+- `backend/tests/test_scorecards_api.py`
+
+**Acceptance evidence:**
+- Implemented six deterministic engineering checks:
+  1. `readme_present`
+  2. `tests_present`
+  3. `dockerfile_present`
+  4. `ci_workflow_present`
+  5. `dependency_manifest_present`
+  6. `basic_secret_hygiene`
+- Added `GET /scorecards/checks` and `POST /scorecards/evaluate`.
+- Evaluation accepts a validated service slug and resolves projects within the configured generated-project directory.
+- Unsafe paths and symlinked projects are rejected. Missing projects return 404 and invalid inputs return 422.
+- Each check returns a Boolean pass/fail result and a concise explanation.
+- Secret findings expose rule names, relative paths, and line numbers without exposing matched values.
+- Secret scanning reports incomplete scans for oversized or unreadable files.
+- Added regression coverage for comment-only Dockerfile instructions, nested non-collectable test functions, malformed dependency pins, CI comment false positives, and Gitignore directory-depth matching.
+- No new dependencies introduced.
+- Scorecard unit tests: 16 passed.
+- Complete backend test suite: 83 passed, 1 non-fatal Starlette/AnyIO deprecation warning.
+- `git diff --check`: clean.
+
+**Known limitations:**
+- Secret detection uses heuristic patterns and is not a comprehensive security audit.
+- CI workflow validation is structural; complete YAML parsing and GitHub Actions execution are not performed.
+- Dependency validation supports simple `package==version` entries, not the complete pip requirements grammar.
+- Binary and non-UTF-8 files are intentionally excluded from text-based secret scanning.
+- Gitignore matching implements a limited subset of Git semantics.
+
+**Git status:** Implementation and documentation closure commit pending.
 
 ## T08 — Documentation corpus preparation
 **Acceptance criteria:** 20–50 curated Markdown documents have provenance, stable IDs, and a documented corpus manifest.

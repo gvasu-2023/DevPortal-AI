@@ -104,6 +104,26 @@
 - Documentation closure files updated separately: `docs/TASKS.md` and `docs/SESSION_LOG.md`.
 - Actual focused hours: Not recorded.
 - Git commit and push: Pending.
+
+## 2026-12-21 — T07: Engineering scorecard engine
+
+**Status:** Implementation and acceptance tests completed; documentation closure and Git commit pending.
+
+- Implemented six deterministic engineering scorecard checks for generated projects.
+- Added scorecard check metadata and aggregate evaluation results.
+- Added `GET /scorecards/checks` and `POST /scorecards/evaluate`.
+- Enforced validated service slugs and safe generated-project path resolution.
+- Added unit and API tests, including negative cases for missing projects, invalid input, unsafe paths, and symlinked projects.
+- Added regression tests for Dockerfile comment false positives and nested test functions.
+- Improved dependency pin validation, CI marker validation, Gitignore pattern matching, and secret-scan completeness reporting.
+- No new dependencies installed.
+- Scorecard unit tests: 16 passed.
+- Full backend regression suite: 83 passed, 1 non-fatal Starlette/AnyIO deprecation warning.
+- `git diff --check`: clean.
+- Implementation files: the five approved T07 files listed in `docs/TASKS.md`.
+- Actual focused hours: Not recorded.
+- Git commit and push: Pending.
+
 ## Daily entry template
 ### YYYY-MM-DD — Txx: Task title
 - Planned:

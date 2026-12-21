@@ -7,6 +7,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.database import init_db
+from app.routers.scorecards import router as scorecards_router
 from app.routers.services import router as services_router
 from app.routers.templates import router as templates_router
 
@@ -36,6 +37,7 @@ app.mount(
 
 app.include_router(services_router)
 app.include_router(templates_router)
+app.include_router(scorecards_router)
 
 
 @app.get("/", include_in_schema=False)
