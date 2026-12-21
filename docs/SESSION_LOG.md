@@ -126,7 +126,7 @@
 
 ## 2026-12-21 — T08: Documentation corpus preparation
 
-**Status:** Corpus preparation, local installation, and validation completed; documentation closure and Git commit pending.
+**Status:** Corpus preparation, local installation, and validation completed. Git closure was pending when this entry was first recorded; subsequent completion is verified below.
 
 - Prepared and froze the documentation corpus at version `0.1.0`.
 - Corpus contains 38 Markdown documents: 18 internal, 15 external, and 5 synthetic.
@@ -139,8 +139,9 @@
 - `hash_corpus.py`: 38 documents checked; 0 hash failures.
 - Final result: `T08 CORPUS VALIDATION: PASSED`.
 - Actual focused hours: Not recorded.
-- Git commit and push: Pending.
-- Next action: Review and commit the T08 documentation closure. Begin T09 only after T08 is committed and pushed.
+- Verified Git sequence: `3880066` (`docs: close T08 documentation corpus preparation`), `10a9321` (`docs: add frozen T08 documentation corpus`), and `67a7907` (`chore: remove temporary corpus batch files`).
+- Latest verified Git state: `67a7907` is on `main` and `origin/main`; the working tree was clean.
+- Next planned task: T09 — RAG ingestion and retrieval. T09 has not started.
 
 ## Daily entry template
 ### YYYY-MM-DD — Txx: Task title

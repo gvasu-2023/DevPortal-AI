@@ -20,6 +20,7 @@
 | T13 | RAG evaluation harness | T09, T11 | NOT STARTED |
 | T14 | Study analytics and manuscript results pipeline | T12, T13 | NOT STARTED |
 | T15 | End-to-end integration, reproducibility and final demo | T05, T07, T11, T12, T13, T14, T16 | NOT STARTED |
+| T16 | Study protocol, task set, rubrics, and pilot | T01 | NOT STARTED |
 
 ## T01 — Project foundation and architecture freeze
 **Objective:** Establish the Git repository and authoritative project documentation before implementation.
@@ -241,8 +242,17 @@
 
 **Implementation boundary:** T08 prepares and freezes the documentation corpus. RAG ingestion, embedding generation, vector storage, retrieval, LLM integration, and evaluation questions remain separate tasks.
 
-**Git status:** Documentation closure commit and push pending.
-**Acceptance criteria:** ingestion is repeatable; chunks preserve source metadata; retrieval returns ranked chunks; retrieval evaluation can run.
+**Git status:** Committed and pushed. T08 Git sequence: `3880066` (`docs: close T08 documentation corpus preparation`), `10a9321` (`docs: add frozen T08 documentation corpus`), and `67a7907` (`chore: remove temporary corpus batch files`). The latest verified commit is `67a7907` on `main` and `origin/main`.
+
+## T09 — RAG ingestion and retrieval
+**Status:** NOT STARTED.
+
+**Acceptance criteria:**
+- Corpus ingestion is repeatable.
+- Chunks preserve source metadata.
+- Retrieval returns ranked chunks and retrieval evaluation can run.
+- `SYN-ADV-001` and `SYN-ADV-002` are excluded from normal user-facing retrieval and reserved for controlled adversarial evaluation.
+- Regression tests demonstrate that neither adversarial document can appear in normal user-facing retrieval.
 
 ## T10 — LLM integration and grounded answer generation
 **Acceptance criteria:** answer generation is based on retrieved evidence; source citations are returned; model and prompt configuration are documented.

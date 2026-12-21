@@ -14,10 +14,23 @@
 
 If instructions conflict, do not silently choose. Identify the conflict and ask the project owner.
 
-## Stack and commands (update after T02)
-Stack: Python 3.12, FastAPI, SQLite + SQLAlchemy, Chroma, sentence-transformers, plain HTML/JS, pytest.
-Run: TBD (T02)   Test: pytest -q   Lint: TBD
-Environment: Windows 11, PowerShell, low-memory laptop.
+## Current stack and commands
+Implemented stack: Python 3.12, FastAPI, SQLite + SQLAlchemy, plain HTML/CSS/JavaScript, and pytest. The verified project environment is CPython 3.12.7 in `backend/.venv`.
+
+Planned, not yet implemented: Chroma, sentence-transformers, and an LLM runtime. Re-evaluate compatibility and local performance before selecting RAG dependencies or a model.
+
+Run the development server from the `backend` directory:
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
+```
+
+Run backend tests from the `backend` directory:
+```powershell
+.\.venv\Scripts\python.exe -m pytest -v
+```
+
+Lint: Not configured; no linter or lint configuration is present in the repository.
+Environment: Windows 11, PowerShell, low-memory laptop. See `backend/README.md` for environment setup.
 
 ## Mandatory working rules
 1. Work on exactly one task ID at a time.
