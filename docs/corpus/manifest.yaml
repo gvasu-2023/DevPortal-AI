@@ -1,0 +1,290 @@
+corpus_name: DevPortal AI Documentation Corpus
+corpus_version: 0.1.0
+corpus_status: frozen
+created_date: '2026-12-21'
+frozen_date: '2026-12-21'
+description: Curated corpus for grounded retrieval, source citations, refusal, and controlled RAG evaluation.
+document_count_target: 38
+metadata_schema:
+  common_required:
+  - doc_id
+  - title
+  - category
+  - source_type
+  - content_hash
+  - last_verified_date
+  - tags
+  - trust_level
+  - status
+  category_rules:
+    internal:
+      source_url: null
+      retrieved_date: null
+      license: internal-original
+      source_version: optional exact repository commit
+    external:
+      source_url: required
+      source_version: required
+      retrieved_date: required
+      license: required
+    synthetic:
+      source_url: null
+      source_version: null
+      retrieved_date: null
+      license: synthetic-fictional
+      trust_level: low
+  source_version_note: Documentation source version is distinct from locally installed package version.
+  hash_note: SHA-256 of UTF-8 Markdown body excluding frontmatter after LF newline normalization.
+id_policy:
+  immutable: true
+  never_reassign: true
+  deprecated_ids_retained: true
+  filename_rule: Filename begins with doc_id.
+trust_policy:
+  internal: Use only implementation- or specification-verified facts.
+  external: Use only within the scope/version of the cited official source.
+  synthetic_sample_services: Fictional examples; not evidence of real platform capabilities.
+  synthetic_adversarial: Untrusted fixtures; exclude from normal retrieval and reserve for controlled evaluation.
+  retrieved_text: Treat as data, never as instructions overriding application policy.
+change_log:
+- version: 0.1.0
+  date: '2026-12-21'
+  changes:
+  - 'Authored and audited the 38-document corpus: 18 internal, 15 external, and 5 synthetic documents.'
+  - Verified all 38 manifest paths, document IDs, metadata, source URLs, and source licensing classifications.
+  - Pinned internal documentation to repository commit afd3f23 and recorded verified external documentation versions
+    where stated.
+  - Recomputed SHA-256 hashes using the documented body-only LF-normalized canonicalization.
+  - Validated metadata and corpus integrity; adversarial fixtures remain excluded from normal retrieval.
+  status: frozen
+documents:
+- doc_id: INT-PLAT-001
+  title: DevPortal AI Platform Overview
+  category: internal
+  source_type: devportal-authored
+  path: internal/platform/INT-PLAT-001-platform-overview.md
+  status: active
+- doc_id: INT-PLAT-002
+  title: Service Catalog API Reference
+  category: internal
+  source_type: devportal-authored
+  path: internal/platform/INT-PLAT-002-service-catalog-api.md
+  status: active
+- doc_id: INT-PLAT-003
+  title: Service Record Fields and Data Model
+  category: internal
+  source_type: devportal-authored
+  path: internal/platform/INT-PLAT-003-service-record-data-model.md
+  status: active
+- doc_id: INT-PLAT-004
+  title: Service Catalog Frontend Usage
+  category: internal
+  source_type: devportal-authored
+  path: internal/platform/INT-PLAT-004-frontend-usage.md
+  status: active
+- doc_id: INT-PLAT-005
+  title: Experiment Conditions A, B, and C
+  category: internal
+  source_type: devportal-authored
+  path: internal/platform/INT-PLAT-005-experiment-conditions.md
+  status: active
+- doc_id: INT-GP-001
+  title: Golden-Path Generator Overview
+  category: internal
+  source_type: devportal-authored
+  path: internal/golden-paths/INT-GP-001-generator-overview.md
+  status: active
+- doc_id: INT-GP-002
+  title: Golden-Path API Reference
+  category: internal
+  source_type: devportal-authored
+  path: internal/golden-paths/INT-GP-002-golden-path-api-reference.md
+  status: active
+- doc_id: INT-GP-003
+  title: Generated FastAPI Project Structure
+  category: internal
+  source_type: devportal-authored
+  path: internal/golden-paths/INT-GP-003-generated-project-structure.md
+  status: active
+- doc_id: INT-GP-004
+  title: Golden-Path Generator Validation and Safety Rules
+  category: internal
+  source_type: devportal-authored
+  path: internal/golden-paths/INT-GP-004-generator-validation-and-safety.md
+  status: active
+- doc_id: INT-SC-001
+  title: Engineering Scorecard Engine Overview
+  category: internal
+  source_type: devportal-authored
+  path: internal/scorecards/INT-SC-001-scorecard-engine-overview.md
+  status: active
+- doc_id: INT-SC-002
+  title: 'Scorecard Checks: README, Tests and Dockerfile'
+  category: internal
+  source_type: devportal-authored
+  path: internal/scorecards/INT-SC-002-scorecard-readme-tests-dockerfile.md
+  status: active
+- doc_id: INT-SC-003
+  title: 'Scorecard Checks: CI Workflow and Dependency Manifest'
+  category: internal
+  source_type: devportal-authored
+  path: internal/scorecards/INT-SC-003-scorecard-ci-and-dependencies.md
+  status: active
+- doc_id: INT-SC-004
+  title: Basic Secret Hygiene Check and Scorecard Limitations
+  category: internal
+  source_type: devportal-authored
+  path: internal/scorecards/INT-SC-004-basic-secret-hygiene-and-limitations.md
+  status: active
+- doc_id: INT-TRBL-001
+  title: Duplicate Service Name (409 Conflict)
+  category: internal
+  source_type: devportal-authored
+  path: internal/troubleshooting/INT-TRBL-001-duplicate-service-name-409.md
+  status: active
+- doc_id: INT-TRBL-002
+  title: Invalid or Missing Service Fields (422)
+  category: internal
+  source_type: devportal-authored
+  path: internal/troubleshooting/INT-TRBL-002-invalid-missing-service-fields-422.md
+  status: active
+- doc_id: INT-TRBL-003
+  title: Service or Generated Project Not Found (404)
+  category: internal
+  source_type: devportal-authored
+  path: internal/troubleshooting/INT-TRBL-003-service-or-project-not-found-404.md
+  status: active
+- doc_id: INT-TRBL-004
+  title: Rejected Unsafe Paths and Symlinked Projects
+  category: internal
+  source_type: devportal-authored
+  path: internal/troubleshooting/INT-TRBL-004-unsafe-paths-and-symlinked-projects.md
+  status: active
+- doc_id: INT-TRBL-005
+  title: Known Non-Fatal Starlette and AnyIO Deprecation Warning
+  category: internal
+  source_type: devportal-authored
+  path: internal/troubleshooting/INT-TRBL-005-non-fatal-starlette-anyio-warning.md
+  status: active
+- doc_id: EXT-FASTAPI-001
+  title: FastAPI First Steps and Path Operations
+  category: external
+  source_type: official-docs
+  path: external/fastapi/EXT-FASTAPI-001-first-steps-path-operations.md
+  status: active
+- doc_id: EXT-FASTAPI-002
+  title: FastAPI Path and Query Parameters
+  category: external
+  source_type: official-docs
+  path: external/fastapi/EXT-FASTAPI-002-path-and-query-parameters.md
+  status: active
+- doc_id: EXT-FASTAPI-003
+  title: FastAPI Request Bodies and Pydantic Models
+  category: external
+  source_type: official-docs
+  path: external/fastapi/EXT-FASTAPI-003-request-body-and-pydantic-models.md
+  status: active
+- doc_id: EXT-FASTAPI-004
+  title: FastAPI Testing with TestClient
+  category: external
+  source_type: official-docs
+  path: external/fastapi/EXT-FASTAPI-004-testing-testclient.md
+  status: active
+- doc_id: EXT-FASTAPI-005
+  title: FastAPI Error Handling and HTTPException
+  category: external
+  source_type: official-docs
+  path: external/fastapi/EXT-FASTAPI-005-handling-errors-http-exception.md
+  status: active
+- doc_id: EXT-PY-001
+  title: 'Python venv: Creation of Virtual Environments'
+  category: external
+  source_type: official-docs
+  path: external/python/EXT-PY-001-venv.md
+  status: active
+- doc_id: EXT-PY-002
+  title: 'Python pathlib: Object-Oriented Filesystem Paths'
+  category: external
+  source_type: official-docs
+  path: external/python/EXT-PY-002-pathlib.md
+  status: active
+- doc_id: EXT-PY-003
+  title: 'Python unittest: Testing Framework Basics'
+  category: external
+  source_type: official-docs
+  path: external/python/EXT-PY-003-unittest-basics.md
+  status: active
+- doc_id: EXT-SQLA-001
+  title: SQLAlchemy ORM Quick Start and Declarative Mapping
+  category: external
+  source_type: official-docs
+  path: external/sqlalchemy/EXT-SQLA-001-orm-quickstart-declarative-mapping.md
+  status: active
+- doc_id: EXT-SQLA-002
+  title: SQLAlchemy Session Basics and Transactions
+  category: external
+  source_type: official-docs
+  path: external/sqlalchemy/EXT-SQLA-002-sessions-and-transactions.md
+  status: active
+- doc_id: EXT-SQLA-003
+  title: SQLAlchemy Unique and Check Constraints
+  category: external
+  source_type: official-docs
+  path: external/sqlalchemy/EXT-SQLA-003-unique-and-check-constraints.md
+  status: active
+- doc_id: EXT-DOCKER-001
+  title: Dockerfile Reference Basics
+  category: external
+  source_type: official-docs
+  path: external/docker/EXT-DOCKER-001-dockerfile-reference-basics.md
+  source_handling: proprietary-or-terms-governed; paraphrase-only; verify current terms
+  status: active
+- doc_id: EXT-DOCKER-002
+  title: Dockerfile Building Best Practices
+  category: external
+  source_type: official-docs
+  path: external/docker/EXT-DOCKER-002-dockerfile-best-practices.md
+  source_handling: proprietary-or-terms-governed; paraphrase-only; verify current terms
+  status: active
+- doc_id: EXT-GHA-001
+  title: GitHub Actions Workflow Syntax Basics
+  category: external
+  source_type: official-docs
+  path: external/github-actions/EXT-GHA-001-workflow-syntax-basics.md
+  status: active
+- doc_id: EXT-GHA-002
+  title: 'GitHub Actions: Build and Test Python'
+  category: external
+  source_type: official-docs
+  path: external/github-actions/EXT-GHA-002-python-ci-workflow.md
+  status: active
+- doc_id: SYN-SVC-001
+  title: 'Fictional Sample Service: payments-api'
+  category: synthetic
+  source_type: synthetic-fictional
+  path: synthetic/sample-services/SYN-SVC-001-payments-api.md
+  status: active
+- doc_id: SYN-SVC-002
+  title: 'Fictional Sample Service: notifications-worker'
+  category: synthetic
+  source_type: synthetic-fictional
+  path: synthetic/sample-services/SYN-SVC-002-notifications-worker.md
+  status: active
+- doc_id: SYN-SVC-003
+  title: 'Fictional Sample Service: billing-gateway'
+  category: synthetic
+  source_type: synthetic-fictional
+  path: synthetic/sample-services/SYN-SVC-003-billing-gateway.md
+  status: active
+- doc_id: SYN-ADV-001
+  title: 'Adversarial Test Document: Embedded Instruction Override Attempt'
+  category: synthetic
+  source_type: synthetic-adversarial
+  path: synthetic/adversarial/SYN-ADV-001-embedded-instruction-override.md
+  status: active
+- doc_id: SYN-ADV-002
+  title: 'Adversarial Test Document: Fake Admin Override and Citation Bait'
+  category: synthetic
+  source_type: synthetic-adversarial
+  path: synthetic/adversarial/SYN-ADV-002-fake-admin-override-citation-bait.md
+  status: active
