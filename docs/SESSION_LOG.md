@@ -124,6 +124,24 @@
 - Actual focused hours: Not recorded.
 - Git commit and push: Pending.
 
+## 2026-12-21 — T08: Documentation corpus preparation
+
+**Status:** Corpus preparation, local installation, and validation completed; documentation closure and Git commit pending.
+
+- Prepared and froze the documentation corpus at version `0.1.0`.
+- Corpus contains 38 Markdown documents: 18 internal, 15 external, and 5 synthetic.
+- All 38 manifest entries correspond to unique document IDs and actual corpus documents.
+- Added metadata validation, SHA-256 hash validation, and combined corpus validation utilities.
+- Recorded document provenance, source versions, licensing information, trust levels, and retrieval boundaries.
+- Internal documentation references repository commit `afd3f23`.
+- Installed validation requirements using `py -3.12 -m pip install -r .\docs\corpus\validation\requirements-validation.txt`.
+- `validate_metadata.py`: 38 documents validated; 0 metadata/inventory issues.
+- `hash_corpus.py`: 38 documents checked; 0 hash failures.
+- Final result: `T08 CORPUS VALIDATION: PASSED`.
+- Actual focused hours: Not recorded.
+- Git commit and push: Pending.
+- Next action: Review and commit the T08 documentation closure. Begin T09 only after T08 is committed and pushed.
+
 ## Daily entry template
 ### YYYY-MM-DD — Txx: Task title
 - Planned:

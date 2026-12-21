@@ -12,7 +12,7 @@
 | T05 | Service catalog frontend | T04 | DONE |
 | T06 | Golden-path generator | T03 | DONE |
 | T07 | Engineering scorecard engine | T06 | DONE |
-| T08 | Documentation corpus preparation | T01 | NOT STARTED |
+| T08 | Documentation corpus preparation | T01 | DONE |
 | T09 | RAG ingestion and retrieval | T08, T02 | NOT STARTED |
 | T10 | LLM integration and grounded answer generation | T09 | NOT STARTED |
 | T11 | Refusal, citation validation and prompt-injection tests | T10 | NOT STARTED |
@@ -206,9 +206,42 @@
 **Git status:** Implementation and documentation closure commit pending.
 
 ## T08 — Documentation corpus preparation
-**Acceptance criteria:** 20–50 curated Markdown documents have provenance, stable IDs, and a documented corpus manifest.
 
-## T09 — RAG ingestion and retrieval
+**Status:** DONE (2026-12-21).
+
+**Corpus version:** 0.1.0
+**Corpus freeze date:** 2026-12-21
+**Corpus location:** `docs/corpus/`
+
+**Corpus inventory:**
+- 38 Markdown documents.
+- 18 internal platform documents.
+- 15 external official-documentation summaries.
+- 5 synthetic documents, including adversarial test material.
+- 38 unique document IDs.
+- All 38 manifest entries match the document inventory.
+- All 38 documents have active status.
+
+**Metadata and provenance:**
+- Document metadata is maintained in `manifest.yaml`.
+- External documentation sources have recorded provenance and licensing information.
+- Internal documentation is pinned to repository commit `afd3f23`.
+- Synthetic documents are explicitly identified and assigned low trust.
+- Adversarial documents are reserved for controlled security evaluation and excluded from normal user-facing retrieval.
+
+**Validation evidence:**
+- `PyYAML==6.0.2` installed or already satisfied.
+- `validate_metadata.py`: 38 documents validated; 0 metadata/inventory issues.
+- `hash_corpus.py`: 38 documents checked; 0 hash failures.
+- `validate_corpus.py`: `T08 CORPUS VALIDATION: PASSED`.
+- Content hashes use SHA-256 over normalized Markdown bodies, excluding YAML frontmatter.
+- Final corpus package independently extracted and validated before local installation.
+
+**Approved scope:** `docs/corpus/` and its validation utilities, plus this task-register closure and the session-log entry.
+
+**Implementation boundary:** T08 prepares and freezes the documentation corpus. RAG ingestion, embedding generation, vector storage, retrieval, LLM integration, and evaluation questions remain separate tasks.
+
+**Git status:** Documentation closure commit and push pending.
 **Acceptance criteria:** ingestion is repeatable; chunks preserve source metadata; retrieval returns ranked chunks; retrieval evaluation can run.
 
 ## T10 — LLM integration and grounded answer generation
