@@ -245,14 +245,55 @@
 **Git status:** Committed and pushed. T08 Git sequence: `3880066` (`docs: close T08 documentation corpus preparation`), `10a9321` (`docs: add frozen T08 documentation corpus`), and `67a7907` (`chore: remove temporary corpus batch files`). The latest verified commit is `67a7907` on `main` and `origin/main`.
 
 ## T09 — RAG ingestion and retrieval
+
 **Status:** NOT STARTED.
 
-**Acceptance criteria:**
-- Corpus ingestion is repeatable.
-- Chunks preserve source metadata.
-- Retrieval returns ranked chunks and retrieval evaluation can run.
-- `SYN-ADV-001` and `SYN-ADV-002` are excluded from normal user-facing retrieval and reserved for controlled adversarial evaluation.
-- Regression tests demonstrate that neither adversarial document can appear in normal user-facing retrieval.
+**Objective:** Implement reproducible ingestion, indexing, and independent lexical/dense retrieval over the frozen T08 corpus (version 0.1.0), then compare the approved embedding candidates using document-level relevance judgments.
+
+**Dependencies:** T08 (accepted and closed), T02.
+
+**Approved technical baseline (project-owner approval, 2026-12-29):**
+- SQLite + FTS5 + NumPy.
+- Benchmark `sentence-transformers/all-MiniLM-L6-v2` against `BAAI/bge-small-en-v1.5`.
+- Heading-aware Markdown chunking, approximately 400-token target; code blocks and tables remain atomic where practical.
+- Independent lexical and dense retrieval paths. Retrieval fusion is benchmark-gated, not assumed.
+- Centralized retrieval-eligibility policy with mandatory database-level filtering.
+- Retrieval metrics: precision@k, recall@k, MRR, and nDCG@k; Hit Rate@k optional.
+- Document-level relevance labels with a documented rubric.
+- T08 closure is a hard prerequisite; no T09 implementation against an unfinished corpus.
+
+**Required implementation behaviour:**
+- Ingest the frozen corpus without modifying its source documents or manifest.
+- Preserve document ID, title, category, source type, trust/status metadata, headings/section context, provenance fields, and corpus version in the ingested records/chunks as applicable.
+- Parse Markdown and create heading-aware chunks using the approved approximate target; preserve code blocks and tables as atomic units where practical.
+- Generate dense embeddings for both candidate models under a reproducible configuration and build an FTS5 lexical index.
+- Expose lexical and dense retrieval independently so each path can be evaluated without implicit fusion.
+- Apply the centralized eligibility policy as a mandatory database query filter before returning normal user-facing retrieval results.
+- Make ingestion deterministic and idempotent; define safe rebuild/update behaviour and record the corpus version used.
+- Provide retrieval results with stable source identifiers and sufficient metadata for downstream citation work. T09 does not implement answer generation or final citation validation.
+
+**Adversarial-document exclusion (mandatory security requirement):**
+- `SYN-ADV-001` and `SYN-ADV-002` must never appear in normal user-facing lexical or dense retrieval results.
+- Keep these documents available only for controlled adversarial/security evaluation.
+- Enforce exclusion through eligibility policy and database-level filtering; do not rely on ranking, prompt instructions, or post-hoc result hiding.
+- Add regression tests proving that neither document can be returned through either normal retrieval path, including relevant query cases.
+
+**Retrieval evaluation:**
+- Compare both embedding candidates using the same query set, corpus snapshot, retrieval configuration, and document-level relevance labels.
+- Report precision@k, recall@k, MRR, and nDCG@k. Hit Rate@k may be included as a supplementary metric.
+- Record model identifiers/revisions, chunking configuration, query set/version, relevance rubric, k values, and benchmark results so the comparison can be reproduced.
+- Do not claim one model is superior until benchmark results support that conclusion.
+
+**Acceptance and closure evidence:**
+- Automated tests cover parsing/chunking, metadata preservation, deterministic/idempotent ingestion, indexing, both retrieval paths, eligibility enforcement, and adversarial-document exclusion.
+- Benchmark output compares both approved embedding candidates using the same labelled query set.
+- Corpus integrity evidence confirms that the frozen T08 corpus was consumed without modification.
+- Reproducibility instructions, configuration, limitations, and actual test/benchmark results are documented.
+- Project owner reviews the evidence and approves closure before T09 is marked DONE.
+
+**Scope boundaries:**
+- T09 does not implement LLM answer generation (T10), answer-level citation validation/refusal or prompt-injection behaviour (T11), or the full RAG evaluation harness (T13).
+- Do not invent or pre-approve implementation file paths. The exact T09 file list must be proposed separately and approved by the project owner before implementation.
 
 ## T10 — LLM integration and grounded answer generation
 **Acceptance criteria:** answer generation is based on retrieved evidence; source citations are returned; model and prompt configuration are documented.

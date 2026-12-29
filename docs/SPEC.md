@@ -68,14 +68,19 @@ Implement 4–6 checks, selected from:
 Checks must report pass/fail and a concise reason. Do not imply a full security audit.
 
 ### 10.4 Documentation corpus and RAG
-- 20–50 curated Markdown documents, with provenance and stable identifiers.
-- Ingestion, chunking, embeddings, vector storage, retrieval, and source metadata.
-- Start with 300–500-token chunks and approximately 15–20% overlap as a tunable baseline; evaluate rather than treating these values as proven optimal.
-- Use a small sentence-transformers embedding model and Chroma or another approved lightweight vector store.
-- Consider hybrid lexical+dense retrieval if feasible.
-- Answers must cite retrieved document names/sections.
-- Refuse when evidence is insufficient.
-- Retrieved text is untrusted and must not override system/developer instructions.
+- Consume the frozen T08 documentation corpus (version 0.1.0; 38 curated Markdown documents) without modifying its documents or manifest.
+- Implement reproducible ingestion, Markdown parsing, heading-aware chunking, embeddings, lexical/dense indexing, retrieval, and source-metadata preservation.
+- Use heading-aware chunks with an approximately 400-token target; keep code blocks and tables atomic where practical. Tokenizer-based counting and any overlap strategy remain implementation details to be resolved and evaluated.
+- Use SQLite + FTS5 for lexical retrieval and NumPy for dense-vector operations/storage support.
+- Benchmark `sentence-transformers/all-MiniLM-L6-v2` against `BAAI/bge-small-en-v1.5` using the same query set and document-level relevance labels.
+- Keep lexical and dense retrieval as independent paths initially. Add retrieval fusion only if benchmark evidence justifies it.
+- Derive retrieval eligibility from existing corpus metadata through a centralized policy and enforce it using mandatory database-level filtering before returning normal retrieval results.
+- `SYN-ADV-001` and `SYN-ADV-002` are reserved for controlled adversarial/security evaluation and must be excluded from normal lexical and dense retrieval. Regression tests must verify this exclusion.
+- Preserve stable document identifiers, source metadata, heading/section context, provenance, and corpus-version information in ingested records/chunks as applicable.
+- Evaluate retrieval using precision@k, recall@k, MRR, and nDCG@k; Hit Rate@k is optional. Use document-level relevance judgments and a documented rubric.
+- Answers must cite retrieved document names/sections (answer generation and citation behaviour are implemented in later tasks).
+- Refusal when evidence is insufficient and protection against indirect prompt injection are handled in later tasks.
+- Retrieved text is untrusted data and must never override system/developer instructions.
 
 ### 10.5 Experiment mode
 - Conditions A, B, and C.
@@ -100,7 +105,7 @@ Checks must report pass/fail and a concise reason. Do not imply a full security 
 - System Usability Scale (SUS), subject to guide approval.
 
 ### RAG and safety
-- Precision@k, recall@k, MRR.
+- Retrieval: precision@k, recall@k, MRR, and nDCG@k; Hit Rate@k is optional. Use document-level relevance labels and a documented rubric.
 - Answer correctness.
 - Groundedness.
 - Citation correctness.
@@ -122,8 +127,8 @@ Define operational scoring rubrics and denominators before data collection. Do n
 - Python: 3.12 target.
 - Backend: FastAPI.
 - Database: SQLite with SQLAlchemy.
-- Vector store: Chroma, subject to compatibility testing.
-- Embeddings: small sentence-transformers model.
+- Retrieval storage: SQLite + FTS5 for lexical search and NumPy for dense-vector operations/storage support.
+- Embeddings: benchmark `sentence-transformers/all-MiniLM-L6-v2` against `BAAI/bge-small-en-v1.5`; pin exact model revisions after benchmarking.
 - LLM: benchmark a local Ollama model by 16 December 2026; if latency or memory use is unacceptable, assess a free-tier API fallback and document its availability, privacy terms, and rate limits before deciding.
 - Frontend: plain HTML/CSS/JavaScript for the initial MVP; reconsider React only if a clear requirement emerges.
 - Testing: pytest and API-level tests.
@@ -139,6 +144,8 @@ Exact dependency versions must be pinned after compatibility testing and recorde
 - Traceable source citations in RAG answers.
 - No unsupported factual answers from the assistant.
 - Safe handling of untrusted retrieved content.
+- Centralized retrieval-eligibility policy enforced by mandatory database-level filtering; `SYN-ADV-001` and `SYN-ADV-002` must be excluded from normal retrieval and covered by regression tests.
+- Reproducible, deterministic, and idempotent ingestion of the frozen corpus, preserving source metadata and corpus-version information.
 - Local-first operation where practical.
 - Clear logs and error messages.
 - No secrets committed to Git.
