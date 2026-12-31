@@ -1,0 +1,1 @@
+"""Grounded assistant generation components."""

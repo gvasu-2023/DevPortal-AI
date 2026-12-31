@@ -143,6 +143,17 @@
 - Latest verified Git state: `67a7907` is on `main` and `origin/main`; the working tree was clean.
 - Next planned task: T09 — RAG ingestion and retrieval. T09 has not started.
 
+## 2026-12-31 — T10: LLM integration and grounded answer generation
+**Status:** IN PROGRESS — implementation substantially complete; live Ollama inference remains unverified.
+
+- Integrated the FastAPI `POST /assistant/answer` endpoint with the existing T09 lexical and dense retrieval paths.
+- Implemented evidence-bounded prompt construction, configurable Ollama chat integration, structured citations generated from retrieved result metadata, and a controlled no-evidence response that does not make an Ollama generation request.
+- Focused T10 tests: 21 passed, 1 non-fatal Starlette/AnyIO deprecation warning.
+- Full backend suite: 146 passed, 1 non-fatal Starlette/AnyIO deprecation warning.
+- API no-evidence smoke test passed; no generation request was made.
+- Live Ollama model inference has not been tested. T10 remains in progress pending this validation and its remaining acceptance criteria.
+- T11 — Refusal, citation validation and prompt-injection tests — remains NOT STARTED and has not begun; it is the next implementation task after T10 validation and closure.
+
 ## Daily entry template
 ### YYYY-MM-DD — Txx: Task title
 - Planned:

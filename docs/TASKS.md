@@ -14,7 +14,7 @@
 | T07 | Engineering scorecard engine | T06 | DONE |
 | T08 | Documentation corpus preparation | T01 | DONE |
 | T09 | RAG ingestion and retrieval | T08, T02 | DONE |
-| T10 | LLM integration and grounded answer generation | T09 | NOT STARTED |
+| T10 | LLM integration and grounded answer generation | T09 | IN PROGRESS |
 | T11 | Refusal, citation validation and prompt-injection tests | T10 | NOT STARTED |
 | T12 | Experiment mode and event logging | T03, T05, T07, T10 (assistant stub/interface contract) | NOT STARTED |
 | T13 | RAG evaluation harness | T09, T11 | NOT STARTED |
@@ -278,7 +278,24 @@ The lexical results were effectively identical in both recorded runs: MRR 0.975;
 **Scope boundaries:** T09 covers ingestion, indexing, retrieval, and retrieval evaluation only. LLM answer generation (T10), answer-level citation/refusal and prompt-injection behaviour (T11), and the broader evaluation harness (T13) remain separate tasks. T09 completion does not mean the research project is complete.
 
 ## T10 — LLM integration and grounded answer generation
-**Acceptance criteria:** answer generation is based on retrieved evidence; source citations are returned; model and prompt configuration are documented.
+
+**Status:** IN PROGRESS — implementation substantially complete; live Ollama inference remains unverified.
+
+**Dependencies:** T09.
+
+**Implemented behaviour:**
+- Added `POST /assistant/answer` using existing T09 lexical or dense retrieval, bounded evidence prompt construction, and configurable Ollama chat integration.
+- Returns structured citations generated from retrieved result metadata; no-evidence retrieval returns a controlled response without an Ollama generation request.
+- Model and prompt configuration is defined in backend code/configuration. T10 does not close T11 refusal-policy, citation-validation, or security-evaluation work.
+
+**Verification evidence:**
+- Focused T10 tests: 21 passed, 1 non-fatal warning.
+- Full backend suite: 146 passed, 1 non-fatal warning.
+- API no-evidence smoke test passed; no generation request was made.
+
+**Outstanding validation:** Live Ollama model inference has not been tested. Keep T10 IN PROGRESS until its remaining acceptance criteria are verified.
+
+**Next implementation task:** T11 — Refusal, citation validation and prompt-injection tests. T11 remains NOT STARTED and has not begun.
 
 ## T11 — Refusal, citation validation and prompt-injection tests
 **Acceptance criteria:** insufficient evidence is handled explicitly; citation references are validated; defined injection cases are tested and logged.
