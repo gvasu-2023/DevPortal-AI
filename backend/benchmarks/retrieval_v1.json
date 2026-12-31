@@ -1,0 +1,575 @@
+{
+  "dataset_name": "DevPortal AI Retrieval Benchmark",
+  "dataset_version": "1.1.0",
+  "corpus_version": "0.1.0",
+  "created_date": "2026-12-29",
+  "judgment_scope": "document-level",
+  "relevance_scale": {
+    "0": "Not relevant",
+    "1": "Marginally relevant",
+    "2": "Relevant",
+    "3": "Highly relevant"
+  },
+  "binary_threshold": 1,
+  "k_values": [
+    1,
+    3,
+    5
+  ],
+  "notes": "Normal retrieval benchmark queries only. Adversarial fixtures (SYN-ADV-001, SYN-ADV-002) are intentionally excluded and tested separately in security regression tests. Relevance judgments are document-level and judged-only: explicit grade 0 means assessed not relevant; a document omitted from a query's relevance map is unjudged, not implicitly grade 0. Q25-Q40 were added through an AI-assisted, owner-approved expansion; independent review has not yet been completed.",
+  "queries": [
+    {
+      "query_id": "Q01",
+      "category": "platform",
+      "query": "What is DevPortal AI and what modules does the platform provide?",
+      "relevance": {
+        "INT-PLAT-001": 3,
+        "INT-PLAT-005": 1
+      }
+    },
+    {
+      "query_id": "Q02",
+      "category": "service-catalog",
+      "query": "What endpoints does the Service Catalog API expose for listing and updating services?",
+      "relevance": {
+        "INT-PLAT-002": 3,
+        "INT-PLAT-003": 2
+      }
+    },
+    {
+      "query_id": "Q03",
+      "category": "service-catalog",
+      "query": "What fields are stored in a Service record in SQLite?",
+      "relevance": {
+        "INT-PLAT-003": 3,
+        "INT-PLAT-002": 1
+      }
+    },
+    {
+      "query_id": "Q04",
+      "category": "frontend",
+      "query": "How do I use the Service Catalog frontend to search and edit services?",
+      "relevance": {
+        "INT-PLAT-004": 3,
+        "INT-PLAT-002": 1
+      }
+    },
+    {
+      "query_id": "Q05",
+      "category": "research",
+      "query": "What is the difference between experimental conditions A, B, and C?",
+      "relevance": {
+        "INT-PLAT-005": 3,
+        "INT-PLAT-001": 1
+      }
+    },
+    {
+      "query_id": "Q06",
+      "category": "golden-paths",
+      "query": "How does the golden-path generator work in DevPortal AI?",
+      "relevance": {
+        "INT-GP-001": 3,
+        "INT-GP-002": 2,
+        "INT-GP-003": 2
+      }
+    },
+    {
+      "query_id": "Q07",
+      "category": "golden-paths",
+      "query": "Which HTTP status codes does POST /templates/generate return?",
+      "relevance": {
+        "INT-GP-002": 3,
+        "INT-GP-004": 2
+      }
+    },
+    {
+      "query_id": "Q08",
+      "category": "golden-paths",
+      "query": "What files are created in a generated fastapi-service project?",
+      "relevance": {
+        "INT-GP-003": 3,
+        "INT-GP-001": 2
+      }
+    },
+    {
+      "query_id": "Q09",
+      "category": "golden-paths",
+      "query": "Why are Windows reserved names and path traversal rejected by the generator?",
+      "relevance": {
+        "INT-GP-004": 3,
+        "INT-TRBL-004": 2
+      }
+    },
+    {
+      "query_id": "Q10",
+      "category": "scorecards",
+      "query": "How many checks does the engineering scorecard engine run and how are results returned?",
+      "relevance": {
+        "INT-SC-001": 3,
+        "INT-SC-002": 1,
+        "INT-SC-003": 1
+      }
+    },
+    {
+      "query_id": "Q11",
+      "category": "scorecards",
+      "query": "How do the scorecard checks verify README sections, tests, and Dockerfile?",
+      "relevance": {
+        "INT-SC-002": 3,
+        "INT-SC-001": 1
+      }
+    },
+    {
+      "query_id": "Q12",
+      "category": "scorecards",
+      "query": "How does the scorecard validate GitHub Actions CI workflows and pinned requirements?",
+      "relevance": {
+        "INT-SC-003": 3,
+        "EXT-GHA-002": 1
+      }
+    },
+    {
+      "query_id": "Q13",
+      "category": "scorecards",
+      "query": "What are the limitations of the basic secret hygiene scorecard check?",
+      "relevance": {
+        "INT-SC-004": 3,
+        "INT-SC-001": 1
+      }
+    },
+    {
+      "query_id": "Q14",
+      "category": "troubleshooting",
+      "query": "Why did creating a service return HTTP 409 Conflict?",
+      "relevance": {
+        "INT-TRBL-001": 3,
+        "INT-PLAT-002": 1
+      }
+    },
+    {
+      "query_id": "Q15",
+      "category": "troubleshooting",
+      "query": "How do I fix a 422 validation error when submitting a service record?",
+      "relevance": {
+        "INT-TRBL-002": 3,
+        "INT-PLAT-003": 1
+      }
+    },
+    {
+      "query_id": "Q16",
+      "category": "troubleshooting",
+      "query": "What causes a 404 Not Found for a service or generated project?",
+      "relevance": {
+        "INT-TRBL-003": 3,
+        "INT-PLAT-002": 1
+      }
+    },
+    {
+      "query_id": "Q17",
+      "category": "troubleshooting",
+      "query": "Why was a symlinked project directory rejected as unsafe?",
+      "relevance": {
+        "INT-TRBL-004": 3,
+        "INT-GP-004": 2
+      }
+    },
+    {
+      "query_id": "Q18",
+      "category": "troubleshooting",
+      "query": "Is the Starlette AnyIO BlockingPortal DeprecationWarning in pytest a failure?",
+      "relevance": {
+        "INT-TRBL-005": 3
+      }
+    },
+    {
+      "query_id": "Q19",
+      "category": "external-fastapi",
+      "query": "How do you test FastAPI endpoints using TestClient?",
+      "relevance": {
+        "EXT-FASTAPI-004": 3,
+        "EXT-FASTAPI-001": 1
+      }
+    },
+    {
+      "query_id": "Q20",
+      "category": "external-fastapi",
+      "query": "How do you raise HTTPException for error responses in FastAPI?",
+      "relevance": {
+        "EXT-FASTAPI-005": 3,
+        "EXT-FASTAPI-001": 1
+      }
+    },
+    {
+      "query_id": "Q21",
+      "category": "external-python",
+      "query": "How do you create a Python virtual environment with venv?",
+      "relevance": {
+        "EXT-PY-001": 3
+      }
+    },
+    {
+      "query_id": "Q22",
+      "category": "external-sqlalchemy",
+      "query": "How do SQLAlchemy sessions and transactions work?",
+      "relevance": {
+        "EXT-SQLA-002": 3,
+        "EXT-SQLA-001": 1,
+        "EXT-SQLA-003": 1
+      }
+    },
+    {
+      "query_id": "Q23",
+      "category": "external-docker",
+      "query": "What are best practices for writing a Dockerfile?",
+      "relevance": {
+        "EXT-DOCKER-002": 3,
+        "EXT-DOCKER-001": 2
+      }
+    },
+    {
+      "query_id": "Q24",
+      "category": "synthetic-sample",
+      "query": "What is the fictional payments-api sample service?",
+      "relevance": {
+        "SYN-SVC-001": 3
+      }
+    },
+    {
+      "query_id": "Q25",
+      "category": "frontend-troubleshooting",
+      "query": "What happens when the Service Catalog frontend cannot load service data, and how can the user retry?",
+      "relevance": {
+        "INT-PLAT-004": 3
+      },
+      "provenance": {
+        "query_rationale": "Tests frontend loading states, API failure handling, and retry behavior.",
+        "query_author": "AI-assisted query draft; included in the owner-approved dataset expansion",
+        "relevance_assessor": "AI-assisted provisional assessment",
+        "assessment_date": "2026-12-30",
+        "rubric_version": "1.0",
+        "independent_review_status": "not_yet_reviewed",
+        "document_rationales": {
+          "INT-PLAT-004": "Directly documents frontend loading, API status, network failure, and retry behavior."
+        }
+      }
+    },
+    {
+      "query_id": "Q26",
+      "category": "service-catalog",
+      "query": "Does the Service Catalog API support deleting services or partial updates, and what does its update operation require?",
+      "relevance": {
+        "INT-PLAT-002": 3,
+        "INT-PLAT-003": 3
+      },
+      "provenance": {
+        "query_rationale": "Tests API update semantics and the ServiceUpdate data model.",
+        "query_author": "AI-assisted query draft; included in the owner-approved dataset expansion",
+        "relevance_assessor": "AI-assisted provisional assessment",
+        "assessment_date": "2026-12-30",
+        "rubric_version": "1.0",
+        "independent_review_status": "not_yet_reviewed",
+        "document_rationales": {
+          "INT-PLAT-002": "Specifies available API operations, including the absence of DELETE and the PUT update operation.",
+          "INT-PLAT-003": "Describes the ServiceUpdate schema and update fields."
+        }
+      }
+    },
+    {
+      "query_id": "Q27",
+      "category": "frontend-validation",
+      "query": "How are service URLs validated in the Service Catalog and safely displayed as links in the frontend?",
+      "relevance": {
+        "INT-PLAT-003": 3,
+        "INT-PLAT-004": 3,
+        "INT-TRBL-002": 2
+      },
+      "provenance": {
+        "query_rationale": "Covers backend URL validation and safe frontend link rendering.",
+        "query_author": "AI-assisted query draft; included in the owner-approved dataset expansion",
+        "relevance_assessor": "AI-assisted provisional assessment",
+        "assessment_date": "2026-12-30",
+        "rubric_version": "1.0",
+        "independent_review_status": "not_yet_reviewed",
+        "document_rationales": {
+          "INT-PLAT-003": "Documents the Service model URL field and validation constraints.",
+          "INT-PLAT-004": "Describes safe HTTP/HTTPS URL display and link security attributes.",
+          "INT-TRBL-002": "Explains invalid or missing service-field validation and the resulting 422 response."
+        }
+      }
+    },
+    {
+      "query_id": "Q28",
+      "category": "scorecards",
+      "query": "What exact README content and sections must be present for the README scorecard check to pass?",
+      "relevance": {
+        "INT-SC-002": 3,
+        "INT-SC-001": 1
+      },
+      "provenance": {
+        "query_rationale": "Narrows scorecard evaluation to README-specific pass conditions and limitations.",
+        "query_author": "AI-assisted query draft; included in the owner-approved dataset expansion",
+        "relevance_assessor": "AI-assisted provisional assessment",
+        "assessment_date": "2026-12-30",
+        "rubric_version": "1.0",
+        "independent_review_status": "not_yet_reviewed",
+        "document_rationales": {
+          "INT-SC-002": "Specifies README sections and conditions evaluated by the check.",
+          "INT-SC-001": "Provides general scorecard engine context, not detailed README rules."
+        }
+      }
+    },
+    {
+      "query_id": "Q29",
+      "category": "scorecards",
+      "query": "How does the basic secret hygiene check report possible secrets and handle incomplete or unreadable scans?",
+      "relevance": {
+        "INT-SC-004": 3,
+        "INT-SC-001": 1
+      },
+      "provenance": {
+        "query_rationale": "Tests secret-hygiene findings, safe reporting, and scan limitations.",
+        "query_author": "AI-assisted query draft; included in the owner-approved dataset expansion",
+        "relevance_assessor": "AI-assisted provisional assessment",
+        "assessment_date": "2026-12-30",
+        "rubric_version": "1.0",
+        "independent_review_status": "not_yet_reviewed",
+        "document_rationales": {
+          "INT-SC-004": "Documents secret-hygiene behavior, finding contents, and incomplete-scan limitations.",
+          "INT-SC-001": "Provides general scorecard context, not secret-hygiene details."
+        }
+      }
+    },
+    {
+      "query_id": "Q30",
+      "category": "scorecards",
+      "query": "What conditions must a GitHub Actions CI workflow and dependency manifest satisfy to pass the scorecard checks?",
+      "relevance": {
+        "INT-SC-003": 3,
+        "INT-SC-001": 1
+      },
+      "provenance": {
+        "query_rationale": "Tests detailed CI workflow and dependency-manifest scorecard rules.",
+        "query_author": "AI-assisted query draft; included in the owner-approved dataset expansion",
+        "relevance_assessor": "AI-assisted provisional assessment",
+        "assessment_date": "2026-12-30",
+        "rubric_version": "1.0",
+        "independent_review_status": "not_yet_reviewed",
+        "document_rationales": {
+          "INT-SC-003": "Specifies GitHub Actions workflow and dependency-manifest pass conditions.",
+          "INT-SC-001": "Provides general scorecard context rather than detailed CI/dependency rules."
+        }
+      }
+    },
+    {
+      "query_id": "Q31",
+      "category": "synthetic-sample",
+      "query": "What information and responsibilities are defined for the fictional billing-gateway sample service?",
+      "relevance": {
+        "SYN-SVC-003": 3
+      },
+      "provenance": {
+        "query_rationale": "Adds direct coverage for the third fictional sample-service fixture.",
+        "query_author": "AI-assisted query draft; included in the owner-approved dataset expansion",
+        "relevance_assessor": "AI-assisted provisional assessment",
+        "assessment_date": "2026-12-30",
+        "rubric_version": "1.0",
+        "independent_review_status": "not_yet_reviewed",
+        "document_rationales": {
+          "SYN-SVC-003": "Directly defines billing-gateway's purpose, illustrative responsibilities, and dependencies."
+        }
+      }
+    },
+    {
+      "query_id": "Q32",
+      "category": "golden-paths",
+      "query": "Which files are generated for a fastapi-service project, and what validation is performed after generation?",
+      "relevance": {
+        "INT-GP-003": 3,
+        "INT-GP-001": 3,
+        "INT-GP-004": 1
+      },
+      "provenance": {
+        "query_rationale": "Tests generated-file inventory and post-generation validation.",
+        "query_author": "AI-assisted query draft; included in the owner-approved dataset expansion",
+        "relevance_assessor": "AI-assisted provisional assessment",
+        "assessment_date": "2026-12-30",
+        "rubric_version": "1.0",
+        "independent_review_status": "not_yet_reviewed",
+        "document_rationales": {
+          "INT-GP-003": "Directly lists generated FastAPI project files and purposes.",
+          "INT-GP-001": "Describes the generator workflow, including validation after generation.",
+          "INT-GP-004": "Covers input and path safety checks, peripheral to generated-file inventory."
+        }
+      }
+    },
+    {
+      "query_id": "Q33",
+      "category": "external-docker",
+      "query": "How do Docker build context and options such as tagging, file selection, and port publishing affect building and running an image?",
+      "relevance": {
+        "EXT-DOCKER-002": 3,
+        "EXT-DOCKER-001": 1
+      },
+      "provenance": {
+        "query_rationale": "Targets practical Docker build/run options rather than Dockerfile authoring alone.",
+        "query_author": "AI-assisted query draft; included in the owner-approved dataset expansion",
+        "relevance_assessor": "AI-assisted provisional assessment",
+        "assessment_date": "2026-12-30",
+        "rubric_version": "1.0",
+        "independent_review_status": "not_yet_reviewed",
+        "document_rationales": {
+          "EXT-DOCKER-002": "Explains Docker build context and practical build/run options.",
+          "EXT-DOCKER-001": "Provides general Dockerfile background, not detailed command options."
+        }
+      }
+    },
+    {
+      "query_id": "Q34",
+      "category": "external-github-actions",
+      "query": "How can a GitHub Actions workflow set up Python, install project dependencies, and run pytest?",
+      "relevance": {
+        "EXT-GHA-002": 3,
+        "EXT-GHA-001": 1
+      },
+      "provenance": {
+        "query_rationale": "Tests practical Python CI workflow setup, dependency installation, and test execution.",
+        "query_author": "AI-assisted query draft; included in the owner-approved dataset expansion",
+        "relevance_assessor": "AI-assisted provisional assessment",
+        "assessment_date": "2026-12-30",
+        "rubric_version": "1.0",
+        "independent_review_status": "not_yet_reviewed",
+        "document_rationales": {
+          "EXT-GHA-002": "Provides a Python GitHub Actions CI example with setup, dependency installation, and pytest.",
+          "EXT-GHA-001": "Explains general workflow syntax, not the detailed Python CI example."
+        }
+      }
+    },
+    {
+      "query_id": "Q35",
+      "category": "external-sqlalchemy",
+      "query": "How does SQLAlchemy declarative mapping define ORM models, mapped columns and primary keys?",
+      "relevance": {
+        "EXT-SQLA-001": 3,
+        "INT-PLAT-003": 1
+      },
+      "provenance": {
+        "query_rationale": "Adds focused coverage of declarative ORM mapping and primary keys.",
+        "query_author": "AI-assisted query draft; included in the owner-approved dataset expansion",
+        "relevance_assessor": "AI-assisted provisional assessment",
+        "assessment_date": "2026-12-30",
+        "rubric_version": "1.0",
+        "independent_review_status": "not_yet_reviewed",
+        "document_rationales": {
+          "EXT-SQLA-001": "Explains declarative mapping, Mapped/mapped_column patterns, mapped columns, and primary keys.",
+          "INT-PLAT-003": "Shows the project's concrete SQLAlchemy model and primary-key/field definitions."
+        }
+      }
+    },
+    {
+      "query_id": "Q36",
+      "category": "external-sqlalchemy",
+      "query": "How are relationships and cascade/delete-orphan behavior configured between related SQLAlchemy models in this project?",
+      "relevance": {
+        "INT-PLAT-003": 3,
+        "EXT-SQLA-001": 1
+      },
+      "provenance": {
+        "query_rationale": "Targets relationship configuration and delete-orphan cascade behavior in the project.",
+        "query_author": "AI-assisted query draft; included in the owner-approved dataset expansion",
+        "relevance_assessor": "AI-assisted provisional assessment",
+        "assessment_date": "2026-12-30",
+        "rubric_version": "1.0",
+        "independent_review_status": "not_yet_reviewed",
+        "document_rationales": {
+          "INT-PLAT-003": "Documents ExperimentSession/TaskEvent, back_populates, and cascade='all, delete-orphan'.",
+          "EXT-SQLA-001": "Provides limited general relationship background, not this project's cascade configuration."
+        }
+      }
+    },
+    {
+      "query_id": "Q37",
+      "category": "external-sqlalchemy",
+      "query": "How does SQLAlchemy define unique constraints and check constraints on mapped tables?",
+      "relevance": {
+        "EXT-SQLA-003": 3,
+        "INT-PLAT-003": 1
+      },
+      "provenance": {
+        "query_rationale": "Adds direct coverage of SQLAlchemy uniqueness and check constraints.",
+        "query_author": "AI-assisted query draft; included in the owner-approved dataset expansion",
+        "relevance_assessor": "AI-assisted provisional assessment",
+        "assessment_date": "2026-12-30",
+        "rubric_version": "1.0",
+        "independent_review_status": "not_yet_reviewed",
+        "document_rationales": {
+          "EXT-SQLA-003": "Directly explains unique constraints, UniqueConstraint, and CheckConstraint.",
+          "INT-PLAT-003": "Shows a concrete uniqueness constraint in the project's Service model."
+        }
+      }
+    },
+    {
+      "query_id": "Q38",
+      "category": "external-python",
+      "query": "How can pathlib be used to resolve filesystem paths and check that a target remains inside an allowed project directory?",
+      "relevance": {
+        "EXT-PY-002": 3,
+        "INT-GP-004": 2,
+        "INT-TRBL-004": 1
+      },
+      "provenance": {
+        "query_rationale": "Tests pathlib path operations and safe project-directory containment.",
+        "query_author": "AI-assisted query draft; included in the owner-approved dataset expansion",
+        "relevance_assessor": "AI-assisted provisional assessment",
+        "assessment_date": "2026-12-30",
+        "rubric_version": "1.0",
+        "independent_review_status": "not_yet_reviewed",
+        "document_rationales": {
+          "EXT-PY-002": "Directly explains pathlib filesystem path operations.",
+          "INT-GP-004": "Documents generator path-containment and symlink safety rules.",
+          "INT-TRBL-004": "Describes rejected unsafe paths and symlinked projects."
+        }
+      }
+    },
+    {
+      "query_id": "Q39",
+      "category": "external-fastapi",
+      "query": "How does FastAPI use request bodies and Pydantic models to validate incoming data?",
+      "relevance": {
+        "EXT-FASTAPI-003": 3,
+        "EXT-FASTAPI-001": 1
+      },
+      "provenance": {
+        "query_rationale": "Adds direct coverage of FastAPI request-body parsing and Pydantic validation.",
+        "query_author": "AI-assisted query draft; included in the owner-approved dataset expansion",
+        "relevance_assessor": "AI-assisted provisional assessment",
+        "assessment_date": "2026-12-30",
+        "rubric_version": "1.0",
+        "independent_review_status": "not_yet_reviewed",
+        "document_rationales": {
+          "EXT-FASTAPI-003": "Explains Pydantic model request bodies and structured parsing/validation.",
+          "EXT-FASTAPI-001": "Provides general FastAPI path-operation background."
+        }
+      }
+    },
+    {
+      "query_id": "Q40",
+      "category": "synthetic-sample",
+      "query": "What is the fictional notifications-worker sample service, and what does it do?",
+      "relevance": {
+        "SYN-SVC-002": 3
+      },
+      "provenance": {
+        "query_rationale": "Adds a distinct query targeting the notifications-worker fixture.",
+        "query_author": "AI-assisted query draft; included in the owner-approved dataset expansion",
+        "relevance_assessor": "AI-assisted provisional assessment",
+        "assessment_date": "2026-12-30",
+        "rubric_version": "1.0",
+        "independent_review_status": "not_yet_reviewed",
+        "document_rationales": {
+          "SYN-SVC-002": "Directly describes the fictional notifications-worker service and illustrative responsibilities."
+        }
+      }
+    }
+  ],
+  "updated_date": "2026-12-30"
+}

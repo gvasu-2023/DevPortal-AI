@@ -69,18 +69,27 @@ Checks must report pass/fail and a concise reason. Do not imply a full security 
 
 ### 10.4 Documentation corpus and RAG
 - Consume the frozen T08 documentation corpus (version 0.1.0; 38 curated Markdown documents) without modifying its documents or manifest.
-- Implement reproducible ingestion, Markdown parsing, heading-aware chunking, embeddings, lexical/dense indexing, retrieval, and source-metadata preservation.
-- Use heading-aware chunks with an approximately 400-token target; keep code blocks and tables atomic where practical. Tokenizer-based counting and any overlap strategy remain implementation details to be resolved and evaluated.
-- Use SQLite + FTS5 for lexical retrieval and NumPy for dense-vector operations/storage support.
-- Benchmark `sentence-transformers/all-MiniLM-L6-v2` against `BAAI/bge-small-en-v1.5` using the same query set and document-level relevance labels.
-- Keep lexical and dense retrieval as independent paths initially. Add retrieval fusion only if benchmark evidence justifies it.
-- Derive retrieval eligibility from existing corpus metadata through a centralized policy and enforce it using mandatory database-level filtering before returning normal retrieval results.
-- `SYN-ADV-001` and `SYN-ADV-002` are reserved for controlled adversarial/security evaluation and must be excluded from normal lexical and dense retrieval. Regression tests must verify this exclusion.
-- Preserve stable document identifiers, source metadata, heading/section context, provenance, and corpus-version information in ingested records/chunks as applicable.
-- Evaluate retrieval using precision@k, recall@k, MRR, and nDCG@k; Hit Rate@k is optional. Use document-level relevance judgments and a documented rubric.
-- Answers must cite retrieved document names/sections (answer generation and citation behaviour are implemented in later tasks).
-- Refusal when evidence is insufficient and protection against indirect prompt injection are handled in later tasks.
-- Retrieved text is untrusted data and must never override system/developer instructions.
+- **Implemented T09 ingestion:** preflight-validates the frozen manifest and each source document/content hash before database writes; preserves document metadata, provenance, corpus version, headings, and section paths in SQLite records. Transactional snapshot reconciliation is idempotent and removes documents no longer in the snapshot without modifying corpus inputs.
+- **Implemented chunking:** custom heading-aware Markdown parsing with an approximately 400-token target. Token counts use the deterministic regex `\w+|[^\w\s]`, configuration ID `v1:target=400:regex_word_punct_v1`; no overlap is used. Fenced code blocks and contiguous pipe tables remain atomic, even when oversized; oversized prose is split.
+- **Implemented retrieval:** SQLite FTS5 BM25 lexical search and NumPy cosine similarity over normalized Sentence Transformers vectors stored as little-endian float32 SQLite BLOBs. Lexical and dense paths are independent; no fusion is implemented. Dense ranking ties break by chunk ID after descending similarity; lexical ties break by chunk ID after BM25 ordering.
+- **Embedding candidates/revisions:** `sentence-transformers/all-MiniLM-L6-v2` revision `1110a243fdf4706b3f48f1d95db1a4f5529b4d41` and `BAAI/bge-small-en-v1.5` revision `5c38ec7c405ec4b44b94cc5a9bb96e735b38267a`. Both are 384-dimensional and are evaluated on CPU; embeddings are indexed by model ID, revision, and chunking configuration.
+- **Retrieval APIs:** `GET /retrieval/models`, `POST /retrieval/lexical`, and `POST /retrieval/dense`. Responses include document/chunk identifiers, title, section, score, text, category, source type, trust level, corpus version, and retrieval mode. The dense endpoint accepts model ID/revision, top K, and target-token configuration; normal retrieval defaults to MiniLM.
+- **Eligibility:** centralized policy and mandatory SQL filters apply before ranking and limit evaluation on both paths. Only active `internal`, `external`, and `synthetic` categories are allowed. `SYN-ADV-001`, `SYN-ADV-002`, and `synthetic-adversarial` are excluded. Other active synthetic documents remain eligible even at low trust; trust alone is not an exclusion criterion.
+- **Retrieval benchmark:** dataset version 1.1.0 has 40 queries; grades are 0–3, binary relevance threshold is 1, and K values are 1, 3, and 5. Metrics are P@K, R@K, MRR, and nDCG@K. Metrics use judged-only rankings: unjudged documents are excluded before metric calculation, while judgment coverage and unjudged retrieved counts are reported separately. Hit Rate@K is also emitted.
+- **T09/T10-T13 boundary:** T09 covers corpus ingestion, indexing, retrieval, and retrieval metrics. Answer generation/citations, answer-level refusal/citation validation, and the broader evaluation harness are later work. Retrieved text is untrusted data and cannot override system/developer instructions.
+
+#### T09 recorded benchmark evidence
+
+The two v1.1.0 result files use the same frozen corpus 0.1.0, 40 queries, 38 documents seen (36 eligible, 2 excluded), chunk target 400, dataset SHA-256 `e8aaea67a2b5a0ee4775918a5fd460ec93a911938344336293bf2f10eb18858b`, and manifest hash `12d53fb593f67bdd099e8ab7ed5d1219dfec2291545c7e852b72ac7085ee6050`.
+
+| Model | Ingest (s) | Dense latency (ms) | Dense MRR | Dense P@1 / P@3 / P@5 | Dense R@5 | Dense nDCG@5 |
+|---|---:|---:|---:|---|---:|---:|
+| MiniLM (`1110a243fdf4706b3f48f1d95db1a4f5529b4d41`) | 49.207 | 25.495 | 1.000 | 0.725 / 0.975 / 1.000 | 0.825 | 0.890820 |
+| BGE (`5c38ec7c405ec4b44b94cc5a9bb96e735b38267a`) | 27.437 | 39.722 | 1.000 | 0.825 / 1.000 / 1.000 | 0.837500 | 0.913495 |
+
+Lexical results were effectively identical in both recorded runs: MRR 0.975, P@1/P@3/P@5 0.900/0.975/0.975, R@5 0.754167, and nDCG@5 0.902571. Results: `backend/benchmark-results/minilm_results_v1_1_0.json` and `backend/benchmark-results/bge_results_v1_1_0.json`. The unversioned `minilm_results.json` and `bge_results.json` are historical dataset v1.0.0 results and are not part of this comparison.
+
+There is one recorded run per model. BGE showed stronger dense ranking metrics in this single-run comparison, while MiniLM showed lower measured dense latency. This does not establish statistical significance, repeatability, or a universally superior model. Dataset metadata indicates independent review for Q25–Q40 is not complete; no independent relevance assessment or inter-rater reliability is claimed.
 
 ### 10.5 Experiment mode
 - Conditions A, B, and C.
@@ -91,10 +100,10 @@ Checks must report pass/fail and a concise reason. Do not imply a full security 
 - Do not store participant names, emails, or unnecessary personal information.
 
 ### 10.6 Evaluation harness
-- Target 40–60 questions.
+- The T09 retrieval dataset is version 1.1.0 with 40 queries. The broader T13 evaluation harness remains planned and may cover answer-level measures in addition to retrieval.
 - Author evaluation questions in a separate pass after the documentation corpus is frozen; record the corpus author/editor and evaluation-question author/editor to reduce circularity and bias.
-- Include answerable, unanswerable, citation-sensitive, and indirect prompt-injection cases.
-- Report retrieval precision@k, recall@k, and MRR where gold relevance labels are available.
+- The planned full harness includes answerable, unanswerable, citation-sensitive, and indirect prompt-injection cases.
+- T09 reports retrieval precision@k, recall@k, MRR, and nDCG@k from document-level judgments.
 - Report answer correctness, groundedness, citation correctness, appropriate refusal, false refusal, and security-test outcomes.
 
 ## 11. Evaluation measures
@@ -127,16 +136,16 @@ Define operational scoring rubrics and denominators before data collection. Do n
 - Python: 3.12 target.
 - Backend: FastAPI.
 - Database: SQLite with SQLAlchemy.
-- Retrieval storage: SQLite + FTS5 for lexical search and NumPy for dense-vector operations/storage support.
-- Embeddings: benchmark `sentence-transformers/all-MiniLM-L6-v2` against `BAAI/bge-small-en-v1.5`; pin exact model revisions after benchmarking.
-- LLM: benchmark a local Ollama model by 16 December 2026; if latency or memory use is unacceptable, assess a free-tier API fallback and document its availability, privacy terms, and rate limits before deciding.
+- Retrieval storage: implemented SQLite + FTS5 for lexical search and NumPy for dense-vector similarity; normalized vectors are persisted as float32 BLOBs.
+- Embeddings: implemented `sentence-transformers/all-MiniLM-L6-v2` revision `1110a243fdf4706b3f48f1d95db1a4f5529b4d41` and `BAAI/bge-small-en-v1.5` revision `5c38ec7c405ec4b44b94cc5a9bb96e735b38267a`; CPU inference, one cached real model at a time.
+- LLM: Evaluate a local Ollama model during T10. If latency or memory use is unacceptable, assess a free-tier API fallback and document availability, privacy terms, and rate limits before deciding.
 - Frontend: plain HTML/CSS/JavaScript for the initial MVP; reconsider React only if a clear requirement emerges.
 - Testing: pytest and API-level tests.
 - Version control: Git/GitHub.
 - Containerisation: Docker with WSL2 where needed.
 - Kubernetes and multi-agent workflows are out of scope.
 
-Exact dependency versions must be pinned after compatibility testing and recorded in the repository.
+Backend dependencies are pinned in `backend/requirements.txt`, including CPU PyTorch 2.14.1, Transformers 5.27.1, and Sentence Transformers 6.3.0. Verified environment: Python 3.12.7; CUDA unavailable.
 
 ## 14. Non-functional requirements
 - Reproducible setup and evaluation.
@@ -145,7 +154,8 @@ Exact dependency versions must be pinned after compatibility testing and recorde
 - No unsupported factual answers from the assistant.
 - Safe handling of untrusted retrieved content.
 - Centralized retrieval-eligibility policy enforced by mandatory database-level filtering; `SYN-ADV-001` and `SYN-ADV-002` must be excluded from normal retrieval and covered by regression tests.
-- Reproducible, deterministic, and idempotent ingestion of the frozen corpus, preserving source metadata and corpus-version information.
+- Reproducible, deterministic, transactional, and idempotent ingestion of the frozen corpus, preserving source metadata and corpus-version information.
+- Retrieval quality is reported under the declared judged-only semantics with judgment coverage and unjudged retrieved counts. Single recorded benchmark runs are descriptive, not evidence of statistical repeatability.
 - Local-first operation where practical.
 - Clear logs and error messages.
 - No secrets committed to Git.

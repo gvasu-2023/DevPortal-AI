@@ -1,0 +1,3939 @@
+{
+  "timestamp_utc": "2026-12-31T06:03:17.165969+00:00",
+  "dataset_name": "DevPortal AI Retrieval Benchmark",
+  "dataset_version": "1.1.0",
+  "corpus_version": "0.1.0",
+  "dataset_sha256": "e8aaea67a2b5a0ee4775918a5fd460ec93a911938344336293bf2f10eb18858b",
+  "manifest_hash": "12d53fb593f67bdd099e8ab7ed5d1219dfec2291545c7e852b72ac7085ee6050",
+  "chunking_config_id": "v1:target=400:regex_word_punct_v1",
+  "target_tokens": 400,
+  "k_values": [
+    1,
+    3,
+    5
+  ],
+  "model_id": "BAAI/bge-small-en-v1.5",
+  "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+  "embedder_type": "SentenceTransformerEmbedder",
+  "ingest_seconds": 27.437,
+  "documents_seen": 38,
+  "eligible_documents": 36,
+  "excluded_documents": 2,
+  "results": {
+    "lexical": {
+      "aggregate": {
+        "query_count": 40,
+        "mrr": 0.975,
+        "mean_latency_ms": 2.102,
+        "precision_at_k": {
+          "1": 0.9,
+          "3": 0.975,
+          "5": 0.975
+        },
+        "recall_at_k": {
+          "1": 0.504167,
+          "3": 0.7125,
+          "5": 0.754167
+        },
+        "ndcg_at_k": {
+          "1": 0.864286,
+          "3": 0.892596,
+          "5": 0.902571
+        },
+        "hit_rate_at_k": {
+          "1": 0.9,
+          "3": 0.975,
+          "5": 0.975
+        },
+        "judgment_coverage_at_k": {
+          "1": 0.9,
+          "3": 0.666667,
+          "5": 0.640417
+        }
+      },
+      "per_query": [
+        {
+          "query_id": "Q01",
+          "category": "platform",
+          "retrieved_doc_ids": [
+            "INT-GP-003",
+            "INT-PLAT-001",
+            "INT-PLAT-001",
+            "INT-PLAT-001",
+            "INT-PLAT-001"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-GP-003",
+            "INT-PLAT-001"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.0,
+            "3": 0.5,
+            "5": 0.5
+          },
+          "ndcg_at_k": {
+            "1": 0.0,
+            "3": 0.917319,
+            "5": 0.917319
+          },
+          "hit_rate_at_k": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 2.542,
+          "judgment_coverage_at_k": {
+            "1": 0.0,
+            "3": 0.5,
+            "5": 0.5
+          },
+          "unjudged_count_at_k": {
+            "1": 1,
+            "3": 1,
+            "5": 1
+          }
+        },
+        {
+          "query_id": "Q02",
+          "category": "service-catalog",
+          "retrieved_doc_ids": [
+            "INT-GP-003",
+            "EXT-FASTAPI-001",
+            "INT-PLAT-002",
+            "INT-PLAT-001",
+            "INT-PLAT-002"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-GP-003",
+            "EXT-FASTAPI-001",
+            "INT-PLAT-002",
+            "INT-PLAT-001"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.0,
+            "3": 0.5,
+            "5": 0.5
+          },
+          "ndcg_at_k": {
+            "1": 0.0,
+            "3": 0.787155,
+            "5": 0.787155
+          },
+          "hit_rate_at_k": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 2.166,
+          "judgment_coverage_at_k": {
+            "1": 0.0,
+            "3": 0.333333,
+            "5": 0.25
+          },
+          "unjudged_count_at_k": {
+            "1": 1,
+            "3": 2,
+            "5": 3
+          }
+        },
+        {
+          "query_id": "Q03",
+          "category": "service-catalog",
+          "retrieved_doc_ids": [
+            "INT-PLAT-002",
+            "INT-PLAT-003",
+            "INT-PLAT-003",
+            "INT-PLAT-003",
+            "INT-PLAT-003"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-PLAT-002",
+            "INT-PLAT-003"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 0.142857,
+            "3": 0.70981,
+            "5": 0.70981
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 2.37,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 0,
+            "5": 0
+          }
+        },
+        {
+          "query_id": "Q04",
+          "category": "frontend",
+          "retrieved_doc_ids": [
+            "INT-PLAT-004",
+            "INT-PLAT-004",
+            "INT-PLAT-004",
+            "INT-PLAT-004",
+            "INT-PLAT-002"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-PLAT-004",
+            "INT-PLAT-002"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 2.293,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 0,
+            "5": 0
+          }
+        },
+        {
+          "query_id": "Q05",
+          "category": "research",
+          "retrieved_doc_ids": [
+            "INT-PLAT-005",
+            "INT-PLAT-005",
+            "INT-PLAT-005",
+            "INT-PLAT-005",
+            "INT-PLAT-005"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-PLAT-005"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 0.5,
+            "5": 0.5
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 0.917319,
+            "5": 0.917319
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 1.955,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 0,
+            "5": 0
+          }
+        },
+        {
+          "query_id": "Q06",
+          "category": "golden-paths",
+          "retrieved_doc_ids": [
+            "INT-PLAT-001",
+            "INT-GP-001",
+            "INT-PLAT-001",
+            "INT-GP-001",
+            "INT-GP-001"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-PLAT-001",
+            "INT-GP-001"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.0,
+            "3": 0.333333,
+            "5": 0.333333
+          },
+          "ndcg_at_k": {
+            "1": 0.0,
+            "3": 0.673544,
+            "5": 0.673544
+          },
+          "hit_rate_at_k": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 1.804,
+          "judgment_coverage_at_k": {
+            "1": 0.0,
+            "3": 0.5,
+            "5": 0.5
+          },
+          "unjudged_count_at_k": {
+            "1": 1,
+            "3": 1,
+            "5": 1
+          }
+        },
+        {
+          "query_id": "Q07",
+          "category": "golden-paths",
+          "retrieved_doc_ids": [
+            "INT-GP-002",
+            "INT-GP-002",
+            "INT-PLAT-001",
+            "EXT-FASTAPI-005",
+            "INT-TRBL-003"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-GP-002",
+            "INT-PLAT-001",
+            "EXT-FASTAPI-005",
+            "INT-TRBL-003"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 0.5,
+            "5": 0.5
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 0.787155,
+            "5": 0.787155
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 1.363,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.333333,
+            "5": 0.25
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 2,
+            "5": 3
+          }
+        },
+        {
+          "query_id": "Q08",
+          "category": "golden-paths",
+          "retrieved_doc_ids": [
+            "INT-GP-003",
+            "INT-PLAT-001",
+            "INT-GP-003",
+            "INT-GP-003",
+            "INT-GP-001"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-GP-003",
+            "INT-PLAT-001",
+            "INT-GP-001"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 1.896,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.666667,
+            "5": 0.666667
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 1,
+            "5": 1
+          }
+        },
+        {
+          "query_id": "Q09",
+          "category": "golden-paths",
+          "retrieved_doc_ids": [
+            "INT-TRBL-004",
+            "INT-GP-004",
+            "INT-TRBL-004",
+            "INT-TRBL-004",
+            "INT-GP-004"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-TRBL-004",
+            "INT-GP-004"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 0.428571,
+            "3": 0.833991,
+            "5": 0.833991
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 2.096,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 0,
+            "5": 0
+          }
+        },
+        {
+          "query_id": "Q10",
+          "category": "scorecards",
+          "retrieved_doc_ids": [
+            "INT-SC-001",
+            "INT-SC-001",
+            "INT-SC-001",
+            "INT-SC-001",
+            "INT-SC-001"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-SC-001"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.333333,
+            "3": 0.333333,
+            "5": 0.333333
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 0.86091,
+            "5": 0.86091
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 2.044,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 0,
+            "5": 0
+          }
+        },
+        {
+          "query_id": "Q11",
+          "category": "scorecards",
+          "retrieved_doc_ids": [
+            "INT-SC-002",
+            "INT-SC-002",
+            "INT-SC-001",
+            "INT-SC-002",
+            "INT-SC-002"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-SC-002",
+            "INT-SC-001"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 2.56,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 0,
+            "5": 0
+          }
+        },
+        {
+          "query_id": "Q12",
+          "category": "scorecards",
+          "retrieved_doc_ids": [
+            "INT-SC-003",
+            "EXT-GHA-001",
+            "INT-GP-004",
+            "INT-GP-003",
+            "INT-GP-001"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-SC-003",
+            "EXT-GHA-001",
+            "INT-GP-004",
+            "INT-GP-003",
+            "INT-GP-001"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 0.5,
+            "5": 0.5
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 0.917319,
+            "5": 0.917319
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 2.085,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.333333,
+            "5": 0.2
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 2,
+            "5": 4
+          }
+        },
+        {
+          "query_id": "Q13",
+          "category": "scorecards",
+          "retrieved_doc_ids": [
+            "INT-SC-004",
+            "INT-SC-004",
+            "INT-SC-004",
+            "INT-SC-004",
+            "INT-SC-004"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-SC-004"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 0.5,
+            "5": 0.5
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 0.917319,
+            "5": 0.917319
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 1.618,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 0,
+            "5": 0
+          }
+        },
+        {
+          "query_id": "Q14",
+          "category": "troubleshooting",
+          "retrieved_doc_ids": [
+            "INT-TRBL-001",
+            "INT-TRBL-001",
+            "INT-TRBL-001",
+            "INT-GP-002",
+            "INT-TRBL-004"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-TRBL-001",
+            "INT-GP-002",
+            "INT-TRBL-004"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 0.5,
+            "5": 0.5
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 0.917319,
+            "5": 0.917319
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 1.547,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.333333,
+            "5": 0.333333
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 2,
+            "5": 2
+          }
+        },
+        {
+          "query_id": "Q15",
+          "category": "troubleshooting",
+          "retrieved_doc_ids": [
+            "INT-PLAT-002",
+            "EXT-FASTAPI-005",
+            "INT-GP-002",
+            "INT-TRBL-005",
+            "INT-TRBL-004"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-PLAT-002",
+            "EXT-FASTAPI-005",
+            "INT-GP-002",
+            "INT-TRBL-005",
+            "INT-TRBL-004"
+          ],
+          "reciprocal_rank": 0.0,
+          "precision_at_k": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0
+          },
+          "recall_at_k": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0
+          },
+          "ndcg_at_k": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0
+          },
+          "hit_rate_at_k": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0
+          },
+          "latency_ms": 1.624,
+          "judgment_coverage_at_k": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0
+          },
+          "unjudged_count_at_k": {
+            "1": 1,
+            "3": 3,
+            "5": 5
+          }
+        },
+        {
+          "query_id": "Q16",
+          "category": "troubleshooting",
+          "retrieved_doc_ids": [
+            "INT-TRBL-003",
+            "INT-TRBL-003",
+            "INT-TRBL-003",
+            "INT-TRBL-003",
+            "INT-TRBL-003"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-TRBL-003"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 0.5,
+            "5": 0.5
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 0.917319,
+            "5": 0.917319
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 1.574,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 0,
+            "5": 0
+          }
+        },
+        {
+          "query_id": "Q17",
+          "category": "troubleshooting",
+          "retrieved_doc_ids": [
+            "INT-TRBL-004",
+            "INT-TRBL-004",
+            "INT-TRBL-004",
+            "INT-TRBL-004",
+            "INT-TRBL-004"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-TRBL-004"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 0.5,
+            "5": 0.5
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 0.787155,
+            "5": 0.787155
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 1.338,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 0,
+            "5": 0
+          }
+        },
+        {
+          "query_id": "Q18",
+          "category": "troubleshooting",
+          "retrieved_doc_ids": [
+            "INT-TRBL-005",
+            "INT-TRBL-005",
+            "INT-TRBL-005",
+            "INT-TRBL-005",
+            "INT-TRBL-005"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-TRBL-005"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 1.506,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 0,
+            "5": 0
+          }
+        },
+        {
+          "query_id": "Q19",
+          "category": "external-fastapi",
+          "retrieved_doc_ids": [
+            "EXT-FASTAPI-004",
+            "EXT-FASTAPI-004",
+            "INT-TRBL-005",
+            "INT-TRBL-005",
+            "INT-GP-003"
+          ],
+          "unique_retrieved_doc_ids": [
+            "EXT-FASTAPI-004",
+            "INT-TRBL-005",
+            "INT-GP-003"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 0.5,
+            "5": 0.5
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 0.917319,
+            "5": 0.917319
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 1.094,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.333333,
+            "5": 0.333333
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 2,
+            "5": 2
+          }
+        },
+        {
+          "query_id": "Q20",
+          "category": "external-fastapi",
+          "retrieved_doc_ids": [
+            "EXT-FASTAPI-005",
+            "EXT-FASTAPI-005",
+            "EXT-FASTAPI-004",
+            "INT-PLAT-004",
+            "INT-TRBL-003"
+          ],
+          "unique_retrieved_doc_ids": [
+            "EXT-FASTAPI-005",
+            "EXT-FASTAPI-004",
+            "INT-PLAT-004",
+            "INT-TRBL-003"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 0.5,
+            "5": 0.5
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 0.917319,
+            "5": 0.917319
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 1.962,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.333333,
+            "5": 0.25
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 2,
+            "5": 3
+          }
+        },
+        {
+          "query_id": "Q21",
+          "category": "external-python",
+          "retrieved_doc_ids": [
+            "EXT-PY-001",
+            "EXT-PY-001",
+            "EXT-PY-001",
+            "INT-GP-003",
+            "EXT-GHA-002"
+          ],
+          "unique_retrieved_doc_ids": [
+            "EXT-PY-001",
+            "INT-GP-003",
+            "EXT-GHA-002"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 2.076,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.333333,
+            "5": 0.333333
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 2,
+            "5": 2
+          }
+        },
+        {
+          "query_id": "Q22",
+          "category": "external-sqlalchemy",
+          "retrieved_doc_ids": [
+            "EXT-SQLA-002",
+            "EXT-SQLA-002",
+            "EXT-SQLA-001",
+            "INT-PLAT-002",
+            "EXT-SQLA-003"
+          ],
+          "unique_retrieved_doc_ids": [
+            "EXT-SQLA-002",
+            "EXT-SQLA-001",
+            "INT-PLAT-002",
+            "EXT-SQLA-003"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.333333,
+            "3": 0.666667,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 0.938506,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 1.611,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.666667,
+            "5": 0.75
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 1,
+            "5": 1
+          }
+        },
+        {
+          "query_id": "Q23",
+          "category": "external-docker",
+          "retrieved_doc_ids": [
+            "EXT-DOCKER-002",
+            "EXT-DOCKER-002",
+            "INT-GP-001",
+            "INT-GP-004",
+            "EXT-DOCKER-001"
+          ],
+          "unique_retrieved_doc_ids": [
+            "EXT-DOCKER-002",
+            "INT-GP-001",
+            "INT-GP-004",
+            "EXT-DOCKER-001"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 0.5,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 0.787155,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 1.489,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.333333,
+            "5": 0.5
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 2,
+            "5": 2
+          }
+        },
+        {
+          "query_id": "Q24",
+          "category": "synthetic-sample",
+          "retrieved_doc_ids": [
+            "SYN-SVC-001",
+            "SYN-SVC-001",
+            "SYN-SVC-001",
+            "SYN-SVC-001",
+            "SYN-SVC-001"
+          ],
+          "unique_retrieved_doc_ids": [
+            "SYN-SVC-001"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 1.529,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 0,
+            "5": 0
+          }
+        },
+        {
+          "query_id": "Q25",
+          "category": "frontend-troubleshooting",
+          "retrieved_doc_ids": [
+            "INT-PLAT-004",
+            "INT-PLAT-004",
+            "INT-PLAT-004",
+            "INT-TRBL-003",
+            "INT-TRBL-005"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-PLAT-004",
+            "INT-TRBL-003",
+            "INT-TRBL-005"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 1.813,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.333333,
+            "5": 0.333333
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 2,
+            "5": 2
+          }
+        },
+        {
+          "query_id": "Q26",
+          "category": "service-catalog",
+          "retrieved_doc_ids": [
+            "INT-PLAT-002",
+            "INT-PLAT-002",
+            "INT-TRBL-003",
+            "INT-TRBL-002",
+            "INT-TRBL-001"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-PLAT-002",
+            "INT-TRBL-003",
+            "INT-TRBL-002",
+            "INT-TRBL-001"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 0.5,
+            "5": 0.5
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 0.613147,
+            "5": 0.613147
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 3.144,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.333333,
+            "5": 0.25
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 2,
+            "5": 3
+          }
+        },
+        {
+          "query_id": "Q27",
+          "category": "frontend-validation",
+          "retrieved_doc_ids": [
+            "INT-PLAT-004",
+            "INT-TRBL-002",
+            "INT-PLAT-003",
+            "INT-PLAT-001",
+            "INT-PLAT-004"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-PLAT-004",
+            "INT-TRBL-002",
+            "INT-PLAT-003",
+            "INT-PLAT-001"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.333333,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 0.959454,
+            "5": 0.959454
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 3.615,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 0.75
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 0,
+            "5": 1
+          }
+        },
+        {
+          "query_id": "Q28",
+          "category": "scorecards",
+          "retrieved_doc_ids": [
+            "INT-SC-002",
+            "INT-SC-001",
+            "INT-PLAT-001",
+            "INT-SC-002",
+            "INT-SC-002"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-SC-002",
+            "INT-SC-001",
+            "INT-PLAT-001"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 2.798,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.666667,
+            "5": 0.666667
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 1,
+            "5": 1
+          }
+        },
+        {
+          "query_id": "Q29",
+          "category": "scorecards",
+          "retrieved_doc_ids": [
+            "INT-SC-004",
+            "INT-SC-004",
+            "INT-SC-004",
+            "INT-SC-004",
+            "INT-SC-004"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-SC-004"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 0.5,
+            "5": 0.5
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 0.917319,
+            "5": 0.917319
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 3.149,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 0,
+            "5": 0
+          }
+        },
+        {
+          "query_id": "Q30",
+          "category": "scorecards",
+          "retrieved_doc_ids": [
+            "INT-SC-003",
+            "INT-SC-003",
+            "INT-SC-003",
+            "INT-SC-001",
+            "INT-PLAT-001"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-SC-003",
+            "INT-SC-001",
+            "INT-PLAT-001"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 2.504,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.666667,
+            "5": 0.666667
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 1,
+            "5": 1
+          }
+        },
+        {
+          "query_id": "Q31",
+          "category": "synthetic-sample",
+          "retrieved_doc_ids": [
+            "SYN-SVC-003",
+            "SYN-SVC-003",
+            "SYN-SVC-003",
+            "SYN-SVC-003",
+            "SYN-SVC-003"
+          ],
+          "unique_retrieved_doc_ids": [
+            "SYN-SVC-003"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 2.21,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 0,
+            "5": 0
+          }
+        },
+        {
+          "query_id": "Q32",
+          "category": "golden-paths",
+          "retrieved_doc_ids": [
+            "INT-GP-001",
+            "INT-GP-003",
+            "INT-GP-002",
+            "INT-GP-004",
+            "INT-GP-004"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-GP-001",
+            "INT-GP-003",
+            "INT-GP-002",
+            "INT-GP-004"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.333333,
+            "3": 0.666667,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 0.958041,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 2.859,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.666667,
+            "5": 0.75
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 1,
+            "5": 1
+          }
+        },
+        {
+          "query_id": "Q33",
+          "category": "external-docker",
+          "retrieved_doc_ids": [
+            "EXT-DOCKER-002",
+            "EXT-DOCKER-002",
+            "EXT-DOCKER-001",
+            "INT-SC-002",
+            "EXT-GHA-002"
+          ],
+          "unique_retrieved_doc_ids": [
+            "EXT-DOCKER-002",
+            "EXT-DOCKER-001",
+            "INT-SC-002",
+            "EXT-GHA-002"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 3.168,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.666667,
+            "5": 0.5
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 1,
+            "5": 2
+          }
+        },
+        {
+          "query_id": "Q34",
+          "category": "external-github-actions",
+          "retrieved_doc_ids": [
+            "EXT-GHA-002",
+            "EXT-GHA-002",
+            "EXT-GHA-001",
+            "INT-GP-003",
+            "INT-GP-004"
+          ],
+          "unique_retrieved_doc_ids": [
+            "EXT-GHA-002",
+            "EXT-GHA-001",
+            "INT-GP-003",
+            "INT-GP-004"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 2.108,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.666667,
+            "5": 0.5
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 1,
+            "5": 2
+          }
+        },
+        {
+          "query_id": "Q35",
+          "category": "external-sqlalchemy",
+          "retrieved_doc_ids": [
+            "EXT-SQLA-001",
+            "EXT-SQLA-001",
+            "EXT-FASTAPI-003",
+            "EXT-SQLA-002",
+            "INT-PLAT-003"
+          ],
+          "unique_retrieved_doc_ids": [
+            "EXT-SQLA-001",
+            "EXT-FASTAPI-003",
+            "EXT-SQLA-002",
+            "INT-PLAT-003"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 0.5,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 0.917319,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 1.818,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.333333,
+            "5": 0.5
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 2,
+            "5": 2
+          }
+        },
+        {
+          "query_id": "Q36",
+          "category": "external-sqlalchemy",
+          "retrieved_doc_ids": [
+            "INT-PLAT-003",
+            "INT-PLAT-003",
+            "EXT-SQLA-001",
+            "EXT-SQLA-003",
+            "INT-PLAT-005"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-PLAT-003",
+            "EXT-SQLA-001",
+            "EXT-SQLA-003",
+            "INT-PLAT-005"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 1.979,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.666667,
+            "5": 0.5
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 1,
+            "5": 2
+          }
+        },
+        {
+          "query_id": "Q37",
+          "category": "external-sqlalchemy",
+          "retrieved_doc_ids": [
+            "EXT-SQLA-003",
+            "EXT-SQLA-003",
+            "EXT-SQLA-001",
+            "EXT-SQLA-001",
+            "EXT-FASTAPI-003"
+          ],
+          "unique_retrieved_doc_ids": [
+            "EXT-SQLA-003",
+            "EXT-SQLA-001",
+            "EXT-FASTAPI-003"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 0.5,
+            "5": 0.5
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 0.917319,
+            "5": 0.917319
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 2.741,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.333333,
+            "5": 0.333333
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 2,
+            "5": 2
+          }
+        },
+        {
+          "query_id": "Q38",
+          "category": "external-python",
+          "retrieved_doc_ids": [
+            "EXT-PY-002",
+            "EXT-PY-002",
+            "INT-GP-004",
+            "INT-TRBL-004",
+            "INT-SC-001"
+          ],
+          "unique_retrieved_doc_ids": [
+            "EXT-PY-002",
+            "INT-GP-004",
+            "INT-TRBL-004",
+            "INT-SC-001"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.333333,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 2.323,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 0.75
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 0,
+            "5": 1
+          }
+        },
+        {
+          "query_id": "Q39",
+          "category": "external-fastapi",
+          "retrieved_doc_ids": [
+            "EXT-FASTAPI-003",
+            "EXT-FASTAPI-003",
+            "EXT-FASTAPI-002",
+            "EXT-FASTAPI-005",
+            "EXT-FASTAPI-004"
+          ],
+          "unique_retrieved_doc_ids": [
+            "EXT-FASTAPI-003",
+            "EXT-FASTAPI-002",
+            "EXT-FASTAPI-005",
+            "EXT-FASTAPI-004"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 0.5,
+            "5": 0.5
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 0.917319,
+            "5": 0.917319
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 1.775,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.333333,
+            "5": 0.25
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 2,
+            "5": 3
+          }
+        },
+        {
+          "query_id": "Q40",
+          "category": "synthetic-sample",
+          "retrieved_doc_ids": [
+            "SYN-SVC-002",
+            "SYN-SVC-002",
+            "SYN-SVC-002",
+            "SYN-SVC-002",
+            "SYN-SVC-002"
+          ],
+          "unique_retrieved_doc_ids": [
+            "SYN-SVC-002"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 1.916,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 0,
+            "5": 0
+          }
+        }
+      ]
+    },
+    "dense": {
+      "aggregate": {
+        "query_count": 40,
+        "mrr": 1.0,
+        "mean_latency_ms": 39.722,
+        "precision_at_k": {
+          "1": 0.825,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "recall_at_k": {
+          "1": 0.470833,
+          "3": 0.7875,
+          "5": 0.8375
+        },
+        "ndcg_at_k": {
+          "1": 0.689286,
+          "3": 0.881967,
+          "5": 0.913495
+        },
+        "hit_rate_at_k": {
+          "1": 0.825,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "judgment_coverage_at_k": {
+          "1": 0.825,
+          "3": 0.5375,
+          "5": 0.50625
+        }
+      },
+      "per_query": [
+        {
+          "query_id": "Q01",
+          "category": "platform",
+          "retrieved_doc_ids": [
+            "INT-PLAT-001",
+            "SYN-SVC-001",
+            "SYN-SVC-002",
+            "EXT-PY-003",
+            "EXT-FASTAPI-003"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-PLAT-001",
+            "SYN-SVC-001",
+            "SYN-SVC-002",
+            "EXT-PY-003",
+            "EXT-FASTAPI-003"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 0.5,
+            "5": 0.5
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 0.917319,
+            "5": 0.917319
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 38.502,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.333333,
+            "5": 0.2
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 2,
+            "5": 4
+          }
+        },
+        {
+          "query_id": "Q02",
+          "category": "service-catalog",
+          "retrieved_doc_ids": [
+            "INT-PLAT-001",
+            "INT-PLAT-002",
+            "INT-PLAT-002",
+            "INT-TRBL-001",
+            "INT-PLAT-004"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-PLAT-001",
+            "INT-PLAT-002",
+            "INT-TRBL-001",
+            "INT-PLAT-004"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.0,
+            "3": 0.5,
+            "5": 0.5
+          },
+          "ndcg_at_k": {
+            "1": 0.0,
+            "3": 0.787155,
+            "5": 0.787155
+          },
+          "hit_rate_at_k": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 38.207,
+          "judgment_coverage_at_k": {
+            "1": 0.0,
+            "3": 0.333333,
+            "5": 0.25
+          },
+          "unjudged_count_at_k": {
+            "1": 1,
+            "3": 2,
+            "5": 3
+          }
+        },
+        {
+          "query_id": "Q03",
+          "category": "service-catalog",
+          "retrieved_doc_ids": [
+            "INT-PLAT-003",
+            "INT-PLAT-001",
+            "INT-TRBL-002",
+            "INT-TRBL-001",
+            "INT-PLAT-002"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-PLAT-003",
+            "INT-PLAT-001",
+            "INT-TRBL-002",
+            "INT-TRBL-001",
+            "INT-PLAT-002"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 0.5,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 0.917319,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 37.447,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.333333,
+            "5": 0.4
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 2,
+            "5": 3
+          }
+        },
+        {
+          "query_id": "Q04",
+          "category": "frontend",
+          "retrieved_doc_ids": [
+            "INT-PLAT-001",
+            "INT-PLAT-004",
+            "INT-PLAT-004",
+            "INT-PLAT-004",
+            "INT-PLAT-002"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-PLAT-001",
+            "INT-PLAT-004",
+            "INT-PLAT-002"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 39.331,
+          "judgment_coverage_at_k": {
+            "1": 0.0,
+            "3": 0.666667,
+            "5": 0.666667
+          },
+          "unjudged_count_at_k": {
+            "1": 1,
+            "3": 1,
+            "5": 1
+          }
+        },
+        {
+          "query_id": "Q05",
+          "category": "research",
+          "retrieved_doc_ids": [
+            "INT-PLAT-005",
+            "INT-PLAT-005",
+            "INT-PLAT-001",
+            "INT-PLAT-005",
+            "EXT-PY-003"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-PLAT-005",
+            "INT-PLAT-001",
+            "EXT-PY-003"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 38.884,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.666667,
+            "5": 0.666667
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 1,
+            "5": 1
+          }
+        },
+        {
+          "query_id": "Q06",
+          "category": "golden-paths",
+          "retrieved_doc_ids": [
+            "INT-GP-001",
+            "INT-TRBL-004",
+            "INT-PLAT-001",
+            "INT-GP-001",
+            "EXT-FASTAPI-001"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-GP-001",
+            "INT-TRBL-004",
+            "INT-PLAT-001",
+            "EXT-FASTAPI-001"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.333333,
+            "3": 0.333333,
+            "5": 0.333333
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 0.673544,
+            "5": 0.673544
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 38.187,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.333333,
+            "5": 0.25
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 2,
+            "5": 3
+          }
+        },
+        {
+          "query_id": "Q07",
+          "category": "golden-paths",
+          "retrieved_doc_ids": [
+            "INT-TRBL-003",
+            "INT-GP-002",
+            "INT-GP-002",
+            "INT-GP-001",
+            "INT-GP-004"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-TRBL-003",
+            "INT-GP-002",
+            "INT-GP-001",
+            "INT-GP-004"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.0,
+            "3": 0.5,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 0.0,
+            "3": 0.787155,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 36.369,
+          "judgment_coverage_at_k": {
+            "1": 0.0,
+            "3": 0.333333,
+            "5": 0.5
+          },
+          "unjudged_count_at_k": {
+            "1": 1,
+            "3": 2,
+            "5": 2
+          }
+        },
+        {
+          "query_id": "Q08",
+          "category": "golden-paths",
+          "retrieved_doc_ids": [
+            "INT-PLAT-001",
+            "INT-GP-003",
+            "INT-GP-001",
+            "INT-GP-003",
+            "INT-GP-001"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-PLAT-001",
+            "INT-GP-003",
+            "INT-GP-001"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 32.801,
+          "judgment_coverage_at_k": {
+            "1": 0.0,
+            "3": 0.666667,
+            "5": 0.666667
+          },
+          "unjudged_count_at_k": {
+            "1": 1,
+            "3": 1,
+            "5": 1
+          }
+        },
+        {
+          "query_id": "Q09",
+          "category": "golden-paths",
+          "retrieved_doc_ids": [
+            "INT-TRBL-004",
+            "INT-GP-004",
+            "INT-GP-004",
+            "INT-SC-001",
+            "INT-GP-002"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-TRBL-004",
+            "INT-GP-004",
+            "INT-SC-001",
+            "INT-GP-002"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 0.428571,
+            "3": 0.833991,
+            "5": 0.833991
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 37.06,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.666667,
+            "5": 0.5
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 1,
+            "5": 2
+          }
+        },
+        {
+          "query_id": "Q10",
+          "category": "scorecards",
+          "retrieved_doc_ids": [
+            "INT-SC-001",
+            "INT-PLAT-001",
+            "INT-SC-001",
+            "INT-SC-002",
+            "INT-SC-001"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-SC-001",
+            "INT-PLAT-001",
+            "INT-SC-002"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.333333,
+            "3": 0.666667,
+            "5": 0.666667
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 0.938506,
+            "5": 0.938506
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 38.681,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.666667,
+            "5": 0.666667
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 1,
+            "5": 1
+          }
+        },
+        {
+          "query_id": "Q11",
+          "category": "scorecards",
+          "retrieved_doc_ids": [
+            "INT-SC-001",
+            "INT-SC-002",
+            "INT-PLAT-001",
+            "INT-GP-004",
+            "INT-SC-001"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-SC-001",
+            "INT-SC-002",
+            "INT-PLAT-001",
+            "INT-GP-004"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 0.142857,
+            "3": 0.70981,
+            "5": 0.70981
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 38.382,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.666667,
+            "5": 0.5
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 1,
+            "5": 2
+          }
+        },
+        {
+          "query_id": "Q12",
+          "category": "scorecards",
+          "retrieved_doc_ids": [
+            "EXT-GHA-002",
+            "EXT-GHA-001",
+            "INT-SC-003",
+            "EXT-GHA-001",
+            "INT-SC-001"
+          ],
+          "unique_retrieved_doc_ids": [
+            "EXT-GHA-002",
+            "EXT-GHA-001",
+            "INT-SC-003",
+            "INT-SC-001"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 0.142857,
+            "3": 0.70981,
+            "5": 0.70981
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 39.664,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.666667,
+            "5": 0.5
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 1,
+            "5": 2
+          }
+        },
+        {
+          "query_id": "Q13",
+          "category": "scorecards",
+          "retrieved_doc_ids": [
+            "INT-SC-001",
+            "INT-SC-004",
+            "INT-PLAT-001",
+            "INT-SC-001",
+            "INT-TRBL-004"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-SC-001",
+            "INT-SC-004",
+            "INT-PLAT-001",
+            "INT-TRBL-004"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 0.142857,
+            "3": 0.70981,
+            "5": 0.70981
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 36.953,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.666667,
+            "5": 0.5
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 1,
+            "5": 2
+          }
+        },
+        {
+          "query_id": "Q14",
+          "category": "troubleshooting",
+          "retrieved_doc_ids": [
+            "INT-TRBL-001",
+            "INT-TRBL-002",
+            "INT-PLAT-002",
+            "INT-GP-002",
+            "INT-PLAT-002"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-TRBL-001",
+            "INT-TRBL-002",
+            "INT-PLAT-002",
+            "INT-GP-002"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 36.672,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.666667,
+            "5": 0.5
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 1,
+            "5": 2
+          }
+        },
+        {
+          "query_id": "Q15",
+          "category": "troubleshooting",
+          "retrieved_doc_ids": [
+            "INT-TRBL-002",
+            "INT-PLAT-002",
+            "INT-PLAT-004",
+            "INT-GP-004",
+            "INT-TRBL-002"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-TRBL-002",
+            "INT-PLAT-002",
+            "INT-PLAT-004",
+            "INT-GP-004"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 0.5,
+            "5": 0.5
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 0.917319,
+            "5": 0.917319
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 38.559,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.333333,
+            "5": 0.25
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 2,
+            "5": 3
+          }
+        },
+        {
+          "query_id": "Q16",
+          "category": "troubleshooting",
+          "retrieved_doc_ids": [
+            "INT-TRBL-003",
+            "INT-TRBL-003",
+            "INT-TRBL-003",
+            "INT-TRBL-003",
+            "INT-GP-002"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-TRBL-003",
+            "INT-GP-002"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 0.5,
+            "5": 0.5
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 0.917319,
+            "5": 0.917319
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 77.608,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.5,
+            "5": 0.5
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 1,
+            "5": 1
+          }
+        },
+        {
+          "query_id": "Q17",
+          "category": "troubleshooting",
+          "retrieved_doc_ids": [
+            "INT-TRBL-004",
+            "INT-TRBL-004",
+            "INT-GP-004",
+            "INT-GP-004",
+            "INT-GP-002"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-TRBL-004",
+            "INT-GP-004",
+            "INT-GP-002"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 51.856,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.666667,
+            "5": 0.666667
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 1,
+            "5": 1
+          }
+        },
+        {
+          "query_id": "Q18",
+          "category": "troubleshooting",
+          "retrieved_doc_ids": [
+            "INT-TRBL-005",
+            "INT-TRBL-005",
+            "INT-TRBL-005",
+            "INT-SC-002",
+            "EXT-PY-003"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-TRBL-005",
+            "INT-SC-002",
+            "EXT-PY-003"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 41.662,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.333333,
+            "5": 0.333333
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 2,
+            "5": 2
+          }
+        },
+        {
+          "query_id": "Q19",
+          "category": "external-fastapi",
+          "retrieved_doc_ids": [
+            "EXT-FASTAPI-004",
+            "EXT-FASTAPI-004",
+            "INT-GP-003",
+            "INT-GP-001",
+            "INT-GP-003"
+          ],
+          "unique_retrieved_doc_ids": [
+            "EXT-FASTAPI-004",
+            "INT-GP-003",
+            "INT-GP-001"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 0.5,
+            "5": 0.5
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 0.917319,
+            "5": 0.917319
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 33.788,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.333333,
+            "5": 0.333333
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 2,
+            "5": 2
+          }
+        },
+        {
+          "query_id": "Q20",
+          "category": "external-fastapi",
+          "retrieved_doc_ids": [
+            "EXT-FASTAPI-005",
+            "EXT-FASTAPI-004",
+            "EXT-FASTAPI-005",
+            "INT-GP-003",
+            "INT-PLAT-004"
+          ],
+          "unique_retrieved_doc_ids": [
+            "EXT-FASTAPI-005",
+            "EXT-FASTAPI-004",
+            "INT-GP-003",
+            "INT-PLAT-004"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 0.5,
+            "5": 0.5
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 0.917319,
+            "5": 0.917319
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 34.647,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.333333,
+            "5": 0.25
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 2,
+            "5": 3
+          }
+        },
+        {
+          "query_id": "Q21",
+          "category": "external-python",
+          "retrieved_doc_ids": [
+            "EXT-PY-001",
+            "EXT-PY-001",
+            "INT-GP-003",
+            "EXT-PY-001",
+            "EXT-GHA-002"
+          ],
+          "unique_retrieved_doc_ids": [
+            "EXT-PY-001",
+            "INT-GP-003",
+            "EXT-GHA-002"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 36.851,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.333333,
+            "5": 0.333333
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 2,
+            "5": 2
+          }
+        },
+        {
+          "query_id": "Q22",
+          "category": "external-sqlalchemy",
+          "retrieved_doc_ids": [
+            "EXT-SQLA-002",
+            "EXT-SQLA-002",
+            "INT-PLAT-002",
+            "EXT-SQLA-001",
+            "EXT-SQLA-001"
+          ],
+          "unique_retrieved_doc_ids": [
+            "EXT-SQLA-002",
+            "INT-PLAT-002",
+            "EXT-SQLA-001"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.333333,
+            "3": 0.666667,
+            "5": 0.666667
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 0.938506,
+            "5": 0.938506
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 38.168,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.666667,
+            "5": 0.666667
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 1,
+            "5": 1
+          }
+        },
+        {
+          "query_id": "Q23",
+          "category": "external-docker",
+          "retrieved_doc_ids": [
+            "EXT-DOCKER-001",
+            "INT-SC-002",
+            "EXT-DOCKER-001",
+            "EXT-DOCKER-002",
+            "EXT-DOCKER-002"
+          ],
+          "unique_retrieved_doc_ids": [
+            "EXT-DOCKER-001",
+            "INT-SC-002",
+            "EXT-DOCKER-002"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 0.428571,
+            "3": 0.833991,
+            "5": 0.833991
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 38.532,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.666667,
+            "5": 0.666667
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 1,
+            "5": 1
+          }
+        },
+        {
+          "query_id": "Q24",
+          "category": "synthetic-sample",
+          "retrieved_doc_ids": [
+            "SYN-SVC-001",
+            "SYN-SVC-001",
+            "SYN-SVC-001",
+            "SYN-SVC-003",
+            "SYN-SVC-003"
+          ],
+          "unique_retrieved_doc_ids": [
+            "SYN-SVC-001",
+            "SYN-SVC-003"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 39.081,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.5,
+            "5": 0.5
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 1,
+            "5": 1
+          }
+        },
+        {
+          "query_id": "Q25",
+          "category": "frontend-troubleshooting",
+          "retrieved_doc_ids": [
+            "INT-PLAT-004",
+            "INT-PLAT-001",
+            "INT-PLAT-004",
+            "INT-TRBL-003",
+            "INT-PLAT-004"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-PLAT-004",
+            "INT-PLAT-001",
+            "INT-TRBL-003"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 57.512,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.333333,
+            "5": 0.333333
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 2,
+            "5": 2
+          }
+        },
+        {
+          "query_id": "Q26",
+          "category": "service-catalog",
+          "retrieved_doc_ids": [
+            "INT-TRBL-001",
+            "INT-PLAT-003",
+            "INT-TRBL-002",
+            "INT-PLAT-002",
+            "INT-PLAT-001"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-TRBL-001",
+            "INT-PLAT-003",
+            "INT-TRBL-002",
+            "INT-PLAT-002",
+            "INT-PLAT-001"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.0,
+            "3": 0.5,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 0.0,
+            "3": 0.613147,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 43.525,
+          "judgment_coverage_at_k": {
+            "1": 0.0,
+            "3": 0.333333,
+            "5": 0.4
+          },
+          "unjudged_count_at_k": {
+            "1": 1,
+            "3": 2,
+            "5": 3
+          }
+        },
+        {
+          "query_id": "Q27",
+          "category": "frontend-validation",
+          "retrieved_doc_ids": [
+            "INT-PLAT-001",
+            "INT-PLAT-004",
+            "INT-PLAT-004",
+            "INT-TRBL-002",
+            "INT-PLAT-002"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-PLAT-001",
+            "INT-PLAT-004",
+            "INT-TRBL-002",
+            "INT-PLAT-002"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.0,
+            "3": 0.666667,
+            "5": 0.666667
+          },
+          "ndcg_at_k": {
+            "1": 0.0,
+            "3": 0.688482,
+            "5": 0.688482
+          },
+          "hit_rate_at_k": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 38.389,
+          "judgment_coverage_at_k": {
+            "1": 0.0,
+            "3": 0.666667,
+            "5": 0.5
+          },
+          "unjudged_count_at_k": {
+            "1": 1,
+            "3": 1,
+            "5": 2
+          }
+        },
+        {
+          "query_id": "Q28",
+          "category": "scorecards",
+          "retrieved_doc_ids": [
+            "INT-SC-001",
+            "INT-SC-002",
+            "INT-SC-001",
+            "INT-SC-002",
+            "INT-SC-003"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-SC-001",
+            "INT-SC-002",
+            "INT-SC-003"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 0.142857,
+            "3": 0.70981,
+            "5": 0.70981
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 39.689,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.666667,
+            "5": 0.666667
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 1,
+            "5": 1
+          }
+        },
+        {
+          "query_id": "Q29",
+          "category": "scorecards",
+          "retrieved_doc_ids": [
+            "INT-SC-004",
+            "INT-PLAT-001",
+            "INT-SC-001",
+            "INT-SC-004",
+            "INT-SC-004"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-SC-004",
+            "INT-PLAT-001",
+            "INT-SC-001"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 41.364,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.666667,
+            "5": 0.666667
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 1,
+            "5": 1
+          }
+        },
+        {
+          "query_id": "Q30",
+          "category": "scorecards",
+          "retrieved_doc_ids": [
+            "INT-SC-003",
+            "EXT-GHA-002",
+            "EXT-GHA-001",
+            "EXT-GHA-001",
+            "INT-SC-003"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-SC-003",
+            "EXT-GHA-002",
+            "EXT-GHA-001"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 0.5,
+            "5": 0.5
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 0.917319,
+            "5": 0.917319
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 38.045,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.333333,
+            "5": 0.333333
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 2,
+            "5": 2
+          }
+        },
+        {
+          "query_id": "Q31",
+          "category": "synthetic-sample",
+          "retrieved_doc_ids": [
+            "SYN-SVC-003",
+            "SYN-SVC-003",
+            "SYN-SVC-003",
+            "SYN-SVC-003",
+            "SYN-SVC-003"
+          ],
+          "unique_retrieved_doc_ids": [
+            "SYN-SVC-003"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 32.465,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 0,
+            "5": 0
+          }
+        },
+        {
+          "query_id": "Q32",
+          "category": "golden-paths",
+          "retrieved_doc_ids": [
+            "INT-PLAT-001",
+            "INT-GP-001",
+            "INT-GP-001",
+            "INT-GP-003",
+            "INT-GP-001"
+          ],
+          "unique_retrieved_doc_ids": [
+            "INT-PLAT-001",
+            "INT-GP-001",
+            "INT-GP-003"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.0,
+            "3": 0.666667,
+            "5": 0.666667
+          },
+          "ndcg_at_k": {
+            "1": 0.0,
+            "3": 0.958041,
+            "5": 0.958041
+          },
+          "hit_rate_at_k": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 42.042,
+          "judgment_coverage_at_k": {
+            "1": 0.0,
+            "3": 0.666667,
+            "5": 0.666667
+          },
+          "unjudged_count_at_k": {
+            "1": 1,
+            "3": 1,
+            "5": 1
+          }
+        },
+        {
+          "query_id": "Q33",
+          "category": "external-docker",
+          "retrieved_doc_ids": [
+            "EXT-DOCKER-002",
+            "EXT-DOCKER-002",
+            "EXT-DOCKER-001",
+            "EXT-DOCKER-001",
+            "INT-SC-002"
+          ],
+          "unique_retrieved_doc_ids": [
+            "EXT-DOCKER-002",
+            "EXT-DOCKER-001",
+            "INT-SC-002"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 39.386,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.666667,
+            "5": 0.666667
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 1,
+            "5": 1
+          }
+        },
+        {
+          "query_id": "Q34",
+          "category": "external-github-actions",
+          "retrieved_doc_ids": [
+            "EXT-GHA-002",
+            "EXT-GHA-002",
+            "EXT-GHA-001",
+            "EXT-GHA-001",
+            "INT-GP-003"
+          ],
+          "unique_retrieved_doc_ids": [
+            "EXT-GHA-002",
+            "EXT-GHA-001",
+            "INT-GP-003"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 39.428,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.666667,
+            "5": 0.666667
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 1,
+            "5": 1
+          }
+        },
+        {
+          "query_id": "Q35",
+          "category": "external-sqlalchemy",
+          "retrieved_doc_ids": [
+            "EXT-SQLA-001",
+            "EXT-SQLA-001",
+            "EXT-SQLA-002",
+            "INT-PLAT-003",
+            "EXT-SQLA-003"
+          ],
+          "unique_retrieved_doc_ids": [
+            "EXT-SQLA-001",
+            "EXT-SQLA-002",
+            "INT-PLAT-003",
+            "EXT-SQLA-003"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 37.182,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.666667,
+            "5": 0.5
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 1,
+            "5": 2
+          }
+        },
+        {
+          "query_id": "Q36",
+          "category": "external-sqlalchemy",
+          "retrieved_doc_ids": [
+            "EXT-SQLA-001",
+            "EXT-SQLA-003",
+            "EXT-SQLA-001",
+            "EXT-SQLA-002",
+            "INT-PLAT-003"
+          ],
+          "unique_retrieved_doc_ids": [
+            "EXT-SQLA-001",
+            "EXT-SQLA-003",
+            "EXT-SQLA-002",
+            "INT-PLAT-003"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 0.5,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 0.142857,
+            "3": 0.131046,
+            "5": 0.70981
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 39.737,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.333333,
+            "5": 0.5
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 2,
+            "5": 2
+          }
+        },
+        {
+          "query_id": "Q37",
+          "category": "external-sqlalchemy",
+          "retrieved_doc_ids": [
+            "EXT-SQLA-003",
+            "EXT-SQLA-003",
+            "EXT-SQLA-001",
+            "INT-TRBL-001",
+            "EXT-SQLA-001"
+          ],
+          "unique_retrieved_doc_ids": [
+            "EXT-SQLA-003",
+            "EXT-SQLA-001",
+            "INT-TRBL-001"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 0.5,
+            "5": 0.5
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 0.917319,
+            "5": 0.917319
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 35.173,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.333333,
+            "5": 0.333333
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 2,
+            "5": 2
+          }
+        },
+        {
+          "query_id": "Q38",
+          "category": "external-python",
+          "retrieved_doc_ids": [
+            "EXT-PY-002",
+            "INT-GP-004",
+            "INT-TRBL-004",
+            "EXT-PY-002",
+            "INT-TRBL-004"
+          ],
+          "unique_retrieved_doc_ids": [
+            "EXT-PY-002",
+            "INT-GP-004",
+            "INT-TRBL-004"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.333333,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 32.73,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 0,
+            "5": 0
+          }
+        },
+        {
+          "query_id": "Q39",
+          "category": "external-fastapi",
+          "retrieved_doc_ids": [
+            "EXT-FASTAPI-003",
+            "EXT-FASTAPI-003",
+            "EXT-FASTAPI-004",
+            "INT-GP-002",
+            "INT-PLAT-003"
+          ],
+          "unique_retrieved_doc_ids": [
+            "EXT-FASTAPI-003",
+            "EXT-FASTAPI-004",
+            "INT-GP-002",
+            "INT-PLAT-003"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 0.5,
+            "5": 0.5
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 0.917319,
+            "5": 0.917319
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 36.84,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.333333,
+            "5": 0.25
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 2,
+            "5": 3
+          }
+        },
+        {
+          "query_id": "Q40",
+          "category": "synthetic-sample",
+          "retrieved_doc_ids": [
+            "SYN-SVC-002",
+            "SYN-SVC-002",
+            "SYN-SVC-002",
+            "SYN-SVC-003",
+            "SYN-SVC-002"
+          ],
+          "unique_retrieved_doc_ids": [
+            "SYN-SVC-002",
+            "SYN-SVC-003"
+          ],
+          "reciprocal_rank": 1.0,
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "latency_ms": 37.486,
+          "judgment_coverage_at_k": {
+            "1": 1.0,
+            "3": 0.5,
+            "5": 0.5
+          },
+          "unjudged_count_at_k": {
+            "1": 0,
+            "3": 1,
+            "5": 1
+          }
+        }
+      ]
+    }
+  }
+}

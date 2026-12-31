@@ -13,7 +13,7 @@
 | T06 | Golden-path generator | T03 | DONE |
 | T07 | Engineering scorecard engine | T06 | DONE |
 | T08 | Documentation corpus preparation | T01 | DONE |
-| T09 | RAG ingestion and retrieval | T08, T02 | NOT STARTED |
+| T09 | RAG ingestion and retrieval | T08, T02 | DONE |
 | T10 | LLM integration and grounded answer generation | T09 | NOT STARTED |
 | T11 | Refusal, citation validation and prompt-injection tests | T10 | NOT STARTED |
 | T12 | Experiment mode and event logging | T03, T05, T07, T10 (assistant stub/interface contract) | NOT STARTED |
@@ -246,54 +246,36 @@
 
 ## T09 — RAG ingestion and retrieval
 
-**Status:** NOT STARTED.
+**Status:** DONE (2026-12-31).
 
 **Objective:** Implement reproducible ingestion, indexing, and independent lexical/dense retrieval over the frozen T08 corpus (version 0.1.0), then compare the approved embedding candidates using document-level relevance judgments.
 
 **Dependencies:** T08 (accepted and closed), T02.
 
-**Approved technical baseline (project-owner approval, 2026-12-29):**
-- SQLite + FTS5 + NumPy.
-- Benchmark `sentence-transformers/all-MiniLM-L6-v2` against `BAAI/bge-small-en-v1.5`.
-- Heading-aware Markdown chunking, approximately 400-token target; code blocks and tables remain atomic where practical.
-- Independent lexical and dense retrieval paths. Retrieval fusion is benchmark-gated, not assumed.
-- Centralized retrieval-eligibility policy with mandatory database-level filtering.
-- Retrieval metrics: precision@k, recall@k, MRR, and nDCG@k; Hit Rate@k optional.
-- Document-level relevance labels with a documented rubric.
-- T08 closure is a hard prerequisite; no T09 implementation against an unfinished corpus.
+**Implemented behaviour:**
+- Reads the frozen T08 manifest and Markdown without changing corpus files; validates manifest/document identity and content hashes before database mutation.
+- Persists document provenance and corpus metadata in SQLite, creates deterministic heading-aware chunks with the `v1:target=400:regex_word_punct_v1` configuration, and atomically reconciles snapshots. Fenced code blocks and Markdown tables stay intact, including as oversized standalone chunks; oversized prose is split. No chunk overlap is applied.
+- Uses SQLite FTS5 for lexical search and normalized 384-dimensional Sentence Transformers vectors stored as little-endian float32 blobs for NumPy cosine-similarity search. Model identity, revision, and chunking configuration are part of embedding identity.
+- Exposes independent `GET /retrieval/models`, `POST /retrieval/lexical`, and `POST /retrieval/dense` APIs. No fusion or answer generation is implemented in T09.
+- Applies the centralized eligibility policy in both retrieval database queries before ranking/limit. Only active internal, external, and synthetic categories are allowed; `SYN-ADV-001`, `SYN-ADV-002`, and `synthetic-adversarial` source type are excluded. Other active synthetic documents remain eligible even at low trust.
+- Evaluates document-level grades 0–3 with binary relevance threshold 1 at K=1, 3, and 5. Unjudged documents are removed from the judged ranking for metric calculation; judgment coverage and unjudged retrieved counts are reported separately.
 
-**Required implementation behaviour:**
-- Ingest the frozen corpus without modifying its source documents or manifest.
-- Preserve document ID, title, category, source type, trust/status metadata, headings/section context, provenance fields, and corpus version in the ingested records/chunks as applicable.
-- Parse Markdown and create heading-aware chunks using the approved approximate target; preserve code blocks and tables as atomic units where practical.
-- Generate dense embeddings for both candidate models under a reproducible configuration and build an FTS5 lexical index.
-- Expose lexical and dense retrieval independently so each path can be evaluated without implicit fusion.
-- Apply the centralized eligibility policy as a mandatory database query filter before returning normal user-facing retrieval results.
-- Make ingestion deterministic and idempotent; define safe rebuild/update behaviour and record the corpus version used.
-- Provide retrieval results with stable source identifiers and sufficient metadata for downstream citation work. T09 does not implement answer generation or final citation validation.
+**Acceptance and verification evidence:**
+- T09 implementation is in `backend/app/rag/`, `backend/app/rag_models.py`, `backend/app/routers/retrieval.py`, `backend/scripts/ingest_corpus.py`, and `backend/scripts/run_retrieval_benchmark.py`; focused regression tests are in `backend/tests/test_rag_*.py` and `backend/tests/test_retrieval_api.py`.
+- Latest verified backend suite: 125 passed, one non-fatal Starlette/AnyIO `BlockingPortal` deprecation warning; runtime 10.99 seconds. `pip check` reported no broken requirements and `git diff --check` was clean.
+- Verified environment: Python 3.12.7, PyTorch 2.14.1+cpu, Transformers 5.27.1, Sentence Transformers 6.3.0, CUDA unavailable/False. The requirements file pins CPU PyTorch and model dependencies.
+- Both v1.1.0 benchmark outputs record 40 queries over 38 documents (36 eligible, 2 excluded), corpus 0.1.0, target 400, identical dataset SHA-256 `e8aaea67a2b5a0ee4775918a5fd460ec93a911938344336293bf2f10eb18858b`, and manifest hash `12d53fb593f67bdd099e8ab7ed5d1219dfec2291545c7e852b72ac7085ee6050`.
 
-**Adversarial-document exclusion (mandatory security requirement):**
-- `SYN-ADV-001` and `SYN-ADV-002` must never appear in normal user-facing lexical or dense retrieval results.
-- Keep these documents available only for controlled adversarial/security evaluation.
-- Enforce exclusion through eligibility policy and database-level filtering; do not rely on ranking, prompt instructions, or post-hoc result hiding.
-- Add regression tests proving that neither document can be returned through either normal retrieval path, including relevant query cases.
+| Dense model (recorded revision) | Ingest seconds | Mean dense latency (ms) | MRR | P@1 / P@3 / P@5 | R@5 | nDCG@5 |
+|---|---:|---:|---:|---|---:|---:|
+| MiniLM `1110a243fdf4706b3f48f1d95db1a4f5529b4d41` | 49.207 | 25.495 | 1.000 | 0.725 / 0.975 / 1.000 | 0.825 | 0.890820 |
+| BGE `5c38ec7c405ec4b44b94cc5a9bb96e735b38267a` | 27.437 | 39.722 | 1.000 | 0.825 / 1.000 / 1.000 | 0.837500 | 0.913495 |
 
-**Retrieval evaluation:**
-- Compare both embedding candidates using the same query set, corpus snapshot, retrieval configuration, and document-level relevance labels.
-- Report precision@k, recall@k, MRR, and nDCG@k. Hit Rate@k may be included as a supplementary metric.
-- Record model identifiers/revisions, chunking configuration, query set/version, relevance rubric, k values, and benchmark results so the comparison can be reproduced.
-- Do not claim one model is superior until benchmark results support that conclusion.
+The lexical results were effectively identical in both recorded runs: MRR 0.975; P@1/P@3/P@5 0.900/0.975/0.975; R@5 0.754167; nDCG@5 0.902571. The v1.1.0 output files are `backend/benchmark-results/minilm_results_v1_1_0.json` and `backend/benchmark-results/bge_results_v1_1_0.json`. The unversioned `minilm_results.json` and `bge_results.json` are historical dataset v1.0.0 evidence and are not part of the v1.1.0 comparison.
 
-**Acceptance and closure evidence:**
-- Automated tests cover parsing/chunking, metadata preservation, deterministic/idempotent ingestion, indexing, both retrieval paths, eligibility enforcement, and adversarial-document exclusion.
-- Benchmark output compares both approved embedding candidates using the same labelled query set.
-- Corpus integrity evidence confirms that the frozen T08 corpus was consumed without modification.
-- Reproducibility instructions, configuration, limitations, and actual test/benchmark results are documented.
-- Project owner reviews the evidence and approves closure before T09 is marked DONE.
+**Interpretation and limitations:** These are one recorded run per model. BGE had higher dense ranking metrics in this comparison; MiniLM had lower measured dense latency. This does not establish statistical significance, repeatability, or a universally superior model. Dataset metadata says independent review for Q25–Q40 is not yet complete; no independent relevance assessment or inter-rater reliability is claimed.
 
-**Scope boundaries:**
-- T09 does not implement LLM answer generation (T10), answer-level citation validation/refusal or prompt-injection behaviour (T11), or the full RAG evaluation harness (T13).
-- Do not invent or pre-approve implementation file paths. The exact T09 file list must be proposed separately and approved by the project owner before implementation.
+**Scope boundaries:** T09 covers ingestion, indexing, retrieval, and retrieval evaluation only. LLM answer generation (T10), answer-level citation/refusal and prompt-injection behaviour (T11), and the broader evaluation harness (T13) remain separate tasks. T09 completion does not mean the research project is complete.
 
 ## T10 — LLM integration and grounded answer generation
 **Acceptance criteria:** answer generation is based on retrieved evidence; source citations are returned; model and prompt configuration are documented.
