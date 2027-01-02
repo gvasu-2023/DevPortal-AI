@@ -110,7 +110,14 @@ class RetrievalRunMetadata(BaseModel):
 
 
 class GenerationRunMetadata(BaseModel):
-    status: Literal["generated", "no_evidence", "evidence_budget_exceeded"]
+    status: Literal[
+        "generated",
+        "no_evidence",
+        "evidence_budget_exceeded",
+        "refused",
+        "invalid_model_output",
+        "citation_validation_failed",
+    ]
     request_sent: bool
     elapsed_ms: float | None
     prompt_eval_count: int | None

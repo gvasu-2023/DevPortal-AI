@@ -15,7 +15,7 @@
 | T08 | Documentation corpus preparation | T01 | DONE |
 | T09 | RAG ingestion and retrieval | T08, T02 | DONE |
 | T10 | LLM integration and grounded answer generation | T09 | IN PROGRESS |
-| T11 | Refusal, citation validation and prompt-injection tests | T10 | NOT STARTED |
+| T11 | Refusal, citation validation and prompt-injection tests | T10 | DONE |
 | T12 | Experiment mode and event logging | T03, T05, T07, T10 (assistant stub/interface contract) | NOT STARTED |
 | T13 | RAG evaluation harness | T09, T11 | NOT STARTED |
 | T14 | Study analytics and manuscript results pipeline | T12, T13 | NOT STARTED |
@@ -295,10 +295,25 @@ The lexical results were effectively identical in both recorded runs: MRR 0.975;
 
 **Outstanding validation:** Live Ollama model inference has not been tested. Keep T10 IN PROGRESS until its remaining acceptance criteria are verified.
 
-**Next implementation task:** T11 — Refusal, citation validation and prompt-injection tests. T11 remains NOT STARTED and has not begun.
+**Next implementation task at the time of this T10 record:** T11 — Refusal, citation validation and prompt-injection tests. T11 was NOT STARTED then and has since been completed and accepted (see the T11 record below).
 
 ## T11 — Refusal, citation validation and prompt-injection tests
-**Acceptance criteria:** insufficient evidence is handled explicitly; citation references are validated; defined injection cases are tested and logged.
+**Status:** DONE — implementation and testing accepted.
+
+**Acceptance criteria and verified behaviour:**
+- The assistant returns a controlled response without generation when retrieval returns no eligible evidence; when evidence is retrieved but considered insufficient, refusal is model-dependent.
+- Structured model outputs are validated for format, citation-reference identity, and occurrence of supporting quotes in the referenced retrieved chunks. Invalid, malformed, missing, or fabricated references fail closed.
+- Deterministic mocked tests cover defined indirect prompt-injection content, adversarial model outputs, irrelevant retrieved evidence, duplicate JSON keys, and API regression behaviour.
+- Existing lexical and dense retrieval paths, the assistant endpoint, controlled Ollama error handling, and no-evidence short-circuit remain covered by tests.
+
+**Verification evidence:**
+- Six approved implementation/test files changed.
+- Focused T11 tests: 39 passed.
+- Full backend suite: 172 passed.
+- `git diff --check`: clean.
+- Both test runs emitted one existing non-fatal Starlette/AnyIO deprecation warning.
+
+**Limitations:** Citation validation establishes reference identity and quote occurrence, not semantic entailment. Relevance and refusal decisions remain model-dependent. Prompt-injection tests use deterministic mocked outputs and do not prove complete injection resistance. No live Ollama inference validation was performed as part of T11.
 
 ## T12 — Experiment mode and event logging
 **Acceptance criteria:** conditions A/B/C can be selected; task time and predefined errors are recorded; CSV export works; participant identifiers are pseudonymous.

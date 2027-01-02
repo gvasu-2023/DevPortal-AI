@@ -3,7 +3,7 @@
 **Evaluating Grounded LLM Assistance in a Self-Service Internal Developer Platform: A Controlled Study of Developer Onboarding Efficiency, Configuration Correctness, and Developer Experience**
 
 ## Project overview
-DevPortal AI is a research prototype of a self-service Internal Developer Platform (IDP) with a service catalog, golden-path project generation, engineering scorecards, and T09 documentation ingestion/retrieval. T09 provides independent FTS5 lexical and NumPy dense retrieval over the frozen corpus. LLM answer generation, answer citations/refusal, and experiment-mode workflows are not implemented yet. The research will evaluate the incremental effect of grounded assistance over a conventional IDP.
+DevPortal AI is a research prototype of a self-service Internal Developer Platform (IDP) with a service catalog, golden-path project generation, engineering scorecards, T09 documentation ingestion/retrieval, and a T10 Ollama-backed assistant integrated with the T09 lexical and dense retrieval paths. T11 adds structured response checks, refusal handling, citation-reference validation, and deterministic prompt-injection tests. Experiment-mode workflows are not implemented yet. The research will evaluate the incremental effect of grounded assistance over a conventional IDP.
 
 ## Research conditions
 - A: documentation-only workflow.
@@ -13,11 +13,11 @@ DevPortal AI is a research prototype of a self-service Internal Developer Platfo
 Primary comparison: B versus C.
 
 ## Current status
-T01–T09 are complete. The conventional IDP foundation includes the FastAPI backend, SQLite data models, service catalog, frontend, golden-path generator, and engineering scorecards. T08 produced frozen corpus version `0.1.0`: 38 Markdown documents (18 internal, 15 external, and 5 synthetic); metadata validation reported 0 issues and hash validation reported 0 failures. Of these, 36 are eligible for normal retrieval and the adversarial pair is excluded. T09 implements ingestion, chunking, FTS5 lexical retrieval, dense embeddings/retrieval, eligibility filtering, and retrieval evaluation.
+T01–T09 are complete. T10's assistant implementation is substantially complete but remains in progress pending live Ollama inference validation. T11's refusal, citation-validation, and prompt-injection implementation and tests are accepted. T12–T16 remain separate project tasks; see `docs/TASKS.md`. The conventional IDP foundation includes the FastAPI backend, SQLite data models, service catalog, frontend, golden-path generator, and engineering scorecards. T08 produced frozen corpus version `0.1.0`: 38 Markdown documents (18 internal, 15 external, and 5 synthetic); metadata validation reported 0 issues and hash validation reported 0 failures. Of these, 36 are eligible for normal retrieval and the adversarial pair is excluded. T09 implements ingestion, chunking, FTS5 lexical retrieval, dense embeddings/retrieval, eligibility filtering, and retrieval evaluation.
 
 The latest verified T09 backend suite had 125 passed and one non-fatal Starlette/AnyIO `BlockingPortal` deprecation warning (10.99 seconds). `pip check` reported no broken requirements; `git diff --check` was clean. Verified environment: Python 3.12.7, PyTorch 2.14.1+cpu, Transformers 5.27.1, Sentence Transformers 6.3.0, and CUDA unavailable.
 
-MiniLM and BGE each have one recorded run on retrieval dataset v1.1.0. BGE had higher dense ranking metrics in this comparison; MiniLM had lower measured dense latency. This is descriptive single-run evidence, not proof of statistical significance or repeatability, and does not establish a universally superior model. The lexical results were effectively identical. T10–T16 remain separate project tasks; T16 (study protocol, task set, rubrics, and pilot) remains planned and not started. See `docs/TASKS.md` and `docs/SESSION_LOG.md`.
+MiniLM and BGE each have one recorded run on retrieval dataset v1.1.0. BGE had higher dense ranking metrics in this comparison; MiniLM had lower measured dense latency. This is descriptive single-run evidence, not proof of statistical significance or repeatability, and does not establish a universally superior model. The lexical results were effectively identical. T16 (study protocol, task set, rubrics, and pilot) remains planned and not started. T11 citation checks verify reference identity and quote occurrence, not semantic entailment; relevance and refusal decisions remain model-dependent. T11 prompt-injection tests use deterministic mocked outputs, do not establish complete injection resistance, and did not include live Ollama inference. See `docs/TASKS.md` and `docs/SESSION_LOG.md`.
 
 ## Documentation
 - `AGENTS.md` — agent and contributor rules.
@@ -27,7 +27,7 @@ MiniLM and BGE each have one recorded run on retrieval dataset v1.1.0. BGE had h
 - `docs/SESSION_LOG.md` — factual progress record.
 
 ## Technical baseline
-Python 3.12, FastAPI, SQLite/SQLAlchemy, SQLite FTS5, NumPy, Sentence Transformers, HTML/CSS/JavaScript, pytest, Git, and Docker/WSL2 where required. T09 runs embedding inference on CPU and has pinned model revisions. The LLM runtime remains subject to later implementation and performance testing.
+Python 3.12, FastAPI, SQLite/SQLAlchemy, SQLite FTS5, NumPy, Sentence Transformers, HTML/CSS/JavaScript, pytest, Git, and Docker/WSL2 where required. T09 runs embedding inference on CPU and has pinned model revisions. The Ollama assistant integration is implemented; live inference and performance validation remain pending under T10.
 
 Backend dependencies are pinned in `backend/requirements.txt`. Windows PowerShell examples below assume Python 3.12 and use the project virtual environment.
 

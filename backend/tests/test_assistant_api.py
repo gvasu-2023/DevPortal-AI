@@ -1,4 +1,5 @@
 from collections.abc import Iterator
+import json
 from pathlib import Path
 from typing import Any
 
@@ -23,14 +24,40 @@ class StubOllamaClient:
     def __init__(self) -> None:
         self.settings = AssistantSettings()
         self.calls: list[list[dict[str, str]]] = []
+        self.response_content: str | None = None
 
     def generate(
         self,
         messages: list[dict[str, str]],
     ) -> OllamaGeneration:
         self.calls.append(messages)
+        content = self.response_content
+        if content is None:
+            request_json = messages[1]["content"].split(
+                "<DEVPORTAL_REQUEST_DATA_JSON>\n", 1
+            )[1].split("\n</DEVPORTAL_REQUEST_DATA_JSON>", 1)[0]
+            evidence = json.loads(request_json)["retrieved_evidence"][0]
+            content = json.dumps(
+                {
+                    "insufficient_evidence": False,
+                    "claims": [
+                        {
+                            "text": (
+                                "The evidence describes the health endpoint."
+                            ),
+                            "citations": [evidence["chunk_id"]],
+                            "supporting_quotes": [
+                                {
+                                    "chunk_id": evidence["chunk_id"],
+                                    "quote": evidence["text"][:80].strip(),
+                                }
+                            ],
+                        }
+                    ],
+                }
+            )
         return OllamaGeneration(
-            content="The evidence describes the health endpoint.",
+            content=content,
             prompt_eval_count=20,
             eval_count=9,
         )
@@ -197,6 +224,101 @@ def test_no_retrieval_results_do_not_call_ollama(
     assert body["generation"]["request_sent"] is False
     assert body["citations"] == []
     assert ollama_client.calls == []
+
+
+@pytest.mark.parametrize(
+    ("model_output", "expected_status"),
+    [
+        (
+            json.dumps(
+                {
+                    "insufficient_evidence": False,
+                    "claims": [
+                        {
+                            "text": "An unsupported generated claim.",
+                            "citations": ["SYN-FAKE-001::chunk-0001"],
+                            "supporting_quotes": [
+                                {
+                                    "chunk_id": "SYN-FAKE-001::chunk-0001",
+                                    "quote": "An unsupported generated claim.",
+                                }
+                            ],
+                        }
+                    ],
+                }
+            ),
+            "citation_validation_failed",
+        ),
+        (
+            json.dumps(
+                {
+                    "insufficient_evidence": False,
+                    "claims": [
+                        {
+                            "text": "A claim without citations.",
+                            "citations": [],
+                            "supporting_quotes": [],
+                        }
+                    ],
+                }
+            ),
+            "citation_validation_failed",
+        ),
+    ],
+)
+def test_invalid_model_citations_are_not_returned_by_api(
+    assistant_client: tuple[
+        TestClient,
+        StubOllamaClient,
+        list[tuple[str, str | None]],
+    ],
+    model_output: str,
+    expected_status: str,
+) -> None:
+    client, ollama_client, _ = assistant_client
+    ollama_client.response_content = model_output
+
+    response = client.post(
+        "/assistant/answer",
+        json={
+            "question": "How does the FastAPI golden path provide a health endpoint?",
+            "retrieval_mode": "lexical",
+            "top_k": 5,
+        },
+    )
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["generation"]["status"] == expected_status
+    assert body["citations"] == []
+    assert "cannot be presented as a grounded answer" in body["answer"]
+
+
+def test_model_insufficient_evidence_response_is_refused_by_api(
+    assistant_client: tuple[
+        TestClient,
+        StubOllamaClient,
+        list[tuple[str, str | None]],
+    ],
+) -> None:
+    client, ollama_client, _ = assistant_client
+    ollama_client.response_content = json.dumps(
+        {"insufficient_evidence": True, "claims": []}
+    )
+
+    response = client.post(
+        "/assistant/answer",
+        json={
+            "question": "How does the FastAPI golden path provide a health endpoint?",
+            "retrieval_mode": "lexical",
+        },
+    )
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["generation"]["status"] == "refused"
+    assert body["citations"] == []
+    assert "does not provide sufficient evidence" in body["answer"]
 
 
 def test_ollama_failure_maps_to_service_unavailable(

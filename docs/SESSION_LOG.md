@@ -152,7 +152,20 @@
 - Full backend suite: 146 passed, 1 non-fatal Starlette/AnyIO deprecation warning.
 - API no-evidence smoke test passed; no generation request was made.
 - Live Ollama model inference has not been tested. T10 remains in progress pending this validation and its remaining acceptance criteria.
-- T11 — Refusal, citation validation and prompt-injection tests — remains NOT STARTED and has not begun; it is the next implementation task after T10 validation and closure.
+- At the time this T10 entry was recorded, T11 — Refusal, citation validation and prompt-injection tests — had not started and was the next implementation task. T11 completion is recorded below.
+
+## 2027-01-02 — T11: Refusal, citation validation and prompt-injection tests
+**Status:** DONE — implementation and testing accepted.
+
+- Completed and accepted T11 within the six approved implementation/test files.
+- Added structured output validation, controlled refusal for model-declared insufficient evidence, and application-side citation reference and supporting-quote checks. The existing no-evidence response continues to avoid an Ollama generation request.
+- Focused T11 tests: 39 passed.
+- Full backend suite: 172 passed.
+- `git diff --check`: clean.
+- Both test runs emitted one existing non-fatal Starlette/AnyIO deprecation warning.
+- Citation validation verifies reference identity and quote occurrence; it does not establish semantic entailment. Relevance and refusal decisions remain model-dependent.
+- Prompt-injection tests use deterministic mocked outputs; they do not prove complete prompt-injection resistance. No live Ollama inference validation was performed as part of T11.
+- T10 remains IN PROGRESS pending live Ollama inference validation. T12 remains NOT STARTED.
 
 ## Daily entry template
 ### YYYY-MM-DD — Txx: Task title
